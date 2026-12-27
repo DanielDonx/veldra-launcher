@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vanta – ein unabhängiger Launcher für Minecraft: Java Edition</title>
+<meta name="description" content="Vanta ist ein unabhängiger, kostenloser Launcher für Minecraft: Java Edition (Windows). Kein offizielles Minecraft-Produkt. / Vanta is an independent, free launcher for Minecraft: Java Edition (Windows). Not an official Minecraft product.">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#140711">
+<!-- Diese Seite lädt nichts von fremden Adressen. Die Regel unten erzwingt das im Browser. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; font-src 'self'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-1 -1 8 8' shape-rendering='crispEdges'%3E%3Crect x='-1' y='-1' width='8' height='8' fill='%23140711'/%3E%3Cpath fill='%23f2f5fa' d='M0 0h1v2H0zM5 0h1v2H5zM1 2h1v2H1zM4 2h1v2H4zM2 4h2v2H2z'/%3E%3C/svg%3E">
+<!--
+  Vanta – öffentliche Seite. Eine einzige Datei, kein Build-Schritt.
+  Aufbau: Jeder Inhalt steht zweimal im Dokument, einmal in einem Block mit der Klasse „l-de“ (Deutsch) und
+  einmal in „l-en“ (Englisch). Zwei unsichtbare Auswahlknöpfe ganz oben im <body> blenden per CSS eine der
+  beiden Sprachen aus; das geht ohne JavaScript. Das kleine Skript wählt nur die Startsprache
+  (Adresse mit ?lang=en oder ?lang=de, sonst die Sprache des Browsers) und führt Titel und lang-Angabe nach.
+-->
+<style>
+@font-face{font-family:"Sora";src:url("fonts/sora.woff2") format("woff2");font-weight:100 800;font-style:normal;font-display:swap}
+@font-face{font-family:"Inter";src:url("fonts/inter.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
+@font-face{font-family:"Geist Mono";src:url("fonts/geist-mono.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
+
+:root{
+  color-scheme:dark;
+  --ink:#f2f5fa;
+  --ink-2:#d6dbe4;
+  --muted:#c3cad5;
+  --accent:#ff5c7a;
+  --accent-2:#e24bd0;
+  --ok:#7ee2a8;
+  --shade:#140711;
+  --shade-deep:#1e131d;
+  --glass:rgb(30 19 29 / .84);
+  --fill-1:rgb(255 255 255 / .06);
+  --fill-2:rgb(255 255 255 / .1);
+  --line:rgb(255 255 255 / .14);
+  --warn:#ffd23f;
+  --r-s:8px; --r-m:14px; --r-l:22px;
+  --f-head:"Sora","Segoe UI",system-ui,sans-serif;
+  --f-body:"Inter","Segoe UI",system-ui,sans-serif;
+  --f-mono:"Geist Mono",ui-monospace,Consolas,monospace;
+  --page:1080px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{margin:0;background:var(--shade);color:var(--ink);font:400 16px/1.6 var(--f-body);overflow-wrap:break-word}
+h1,h2,h3,p,ul,ol,figure{margin:0}
+ul,ol{padding:0;list-style:none}
+img{display:block;max-width:100%;height:auto}
+a{color:var(--ink);text-decoration:underline;text-decoration-color:rgb(255 255 255 / .5);text-underline-offset:3px}
+a:hover{text-decoration-color:var(--accent)}
+:focus-visible{outline:2px solid #fff;outline-offset:3px;border-radius:4px}
+.mono{font-family:var(--f-mono);font-size:.94em;letter-spacing:-.01em}
+.vh{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+[id]{scroll-margin-top:24px}
+
+/* ---- Sprache: zwei Auswahlknöpfe, ohne JavaScript ------------------------------------------- */
+.lang-input{position:absolute;top:0;left:0;width:1px;height:1px;opacity:0;margin:0}
+#lang-de:checked ~ .l-en, #lang-de:checked ~ * .l-en{display:none !important}
+#lang-en:checked ~ .l-de, #lang-en:checked ~ * .l-de{display:none !important}
+
+/* ---- Szene: füllt das Fenster, alles andere liegt als Glas darüber -------------------------- */
+.scene{position:fixed;inset:0;z-index:-1;background:linear-gradient(#0d0714,#2a0d2b 38%,#6d1c4a 62%,#c13a62 76%,#140711 92%)}
+.scene-art{display:block;width:100%;height:100%}
+@media (max-aspect-ratio:1/1){.scene-art{position:absolute;top:0;left:50%;width:auto;height:100%;aspect-ratio:8/5;transform:translateX(-66.9%)}}
+@media (prefers-reduced-motion:no-preference){
+  .sz-aurora-a{animation:sz-drift 46s ease-in-out infinite alternate}
+  .sz-aurora-b{animation:sz-drift 34s ease-in-out infinite alternate-reverse}
+  @keyframes sz-drift{from{transform:translateX(-14px);opacity:.7}to{transform:translateX(14px);opacity:1}}
+}
+
+/* ---- Entwurfs-Streifen und Platzhalter: nicht zu übersehen --------------------------------- */
+.draft,.platzhalter{
+  background:repeating-linear-gradient(135deg,#ffd23f 0 18px,#15110a 18px 36px);
+  padding:6px;
+}
+.draft > div,.platzhalter > div{background:#15110a;color:#ffe27a;padding:14px 18px}
+.draft strong,.platzhalter strong{color:#ffd23f;font:700 15px/1.3 var(--f-head);letter-spacing:.08em;text-transform:uppercase;display:block;margin-bottom:4px}
+.draft p,.platzhalter p{font-size:15px;line-height:1.5}
+.draft code,.platzhalter code{font-family:var(--f-mono);font-size:.95em;color:#fff}
+.platzhalter{border-radius:var(--r-m);margin-top:16px}
+.platzhalter > div{border-radius:10px}
+.platzhalter .big{font:700 clamp(18px,4.6vw,24px)/1.3 var(--f-mono);color:#fff;margin:6px 0}
+
+/* ---- Kopf --------------------------------------------------------------------------------- */
+.wrap{max-width:var(--page);margin-inline:auto;padding-inline:clamp(16px,4vw,32px)}
+.top{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px;padding-block:16px}
+.brand{display:flex;align-items:center;gap:10px;font:650 18px/1 var(--f-head);color:var(--ink);text-decoration:none;margin-right:auto}
+.brand svg{width:24px;height:24px;fill:var(--ink)}
+.pill{display:flex;gap:2px;padding:4px;border-radius:999px;background:rgb(20 7 17 / .72);box-shadow:inset 0 0 0 1px var(--line);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.pill a,.pill label{display:block;padding:10px 14px;border-radius:999px;font:550 14px/1.3 var(--f-body);color:var(--ink-2);text-decoration:none;cursor:pointer;white-space:nowrap}
+.pill a:hover,.pill label:hover{background:var(--fill-2);color:var(--ink)}
+.nav{order:3;width:100%;overflow-x:auto;scrollbar-width:none}
+.nav::-webkit-scrollbar{display:none}
+.nav .pill{width:max-content}
+@media (min-width:900px){.nav{order:0;width:auto}}
+#lang-de:checked ~ .top label[for="lang-de"],
+#lang-en:checked ~ .top label[for="lang-en"]{background:rgb(255 255 255 / .16);color:var(--ink)}
+#lang-de:focus-visible ~ .top label[for="lang-de"],
+#lang-en:focus-visible ~ .top label[for="lang-en"]{outline:2px solid #fff;outline-offset:2px}
+
+/* ---- Auftakt über der Szene ---------------------------------------------------------------- */
+.hero{position:relative;display:flex;align-items:flex-end;min-height:min(82vh,720px);padding-block:48px 40px}
+.hero > .wrap{width:100%}
+.hero::before{content:"";position:absolute;inset:auto 0 0 0;height:80%;z-index:-1;background:linear-gradient(to top,rgb(20 7 17 / .9),rgb(20 7 17 / .5) 42%,rgb(20 7 17 / 0))}
+.hero-in{max-width:720px}
+.chip{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;background:rgb(20 7 17 / .72);box-shadow:inset 0 0 0 1px var(--line);font:550 13px/1.3 var(--f-body);color:var(--ink)}
+.chip::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--warn)}
+.hero h1{font:700 clamp(64px,15vw,112px)/.95 var(--f-head);letter-spacing:-.03em;margin:16px 0 14px;text-shadow:0 2px 24px rgb(20 7 17 / .6)}
+.lead{font:450 clamp(18px,2.6vw,22px)/1.45 var(--f-body);color:var(--ink);max-width:34em;text-shadow:0 1px 12px rgb(20 7 17 / .8)}
+.notice{margin-top:24px;padding:14px 16px;border-radius:var(--r-m);background:rgb(20 7 17 / .9);box-shadow:inset 0 0 0 2px rgb(255 255 255 / .55)}
+.notice-official{font:700 clamp(15px,1.7vw,16px)/1.5 var(--f-body);letter-spacing:.05em;color:#fff}
+.notice-own{margin-top:6px;font-size:14px;line-height:1.5;color:var(--ink-2)}
+
+/* ---- Blätter ------------------------------------------------------------------------------- */
+.rest{background:linear-gradient(to bottom,rgb(20 7 17 / 0),rgb(20 7 17 / .55) 160px);padding-bottom:48px}
+.sheet{margin-top:20px;padding:clamp(20px,4vw,36px);border-radius:var(--r-l);background:var(--glass);box-shadow:inset 0 0 0 1px var(--line),0 24px 60px -30px rgb(0 0 0 / .7);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
+.sheet h2{font:650 clamp(24px,4vw,30px)/1.2 var(--f-head);letter-spacing:-.015em;margin-bottom:12px}
+.sheet h3{font:650 17px/1.35 var(--f-head);margin-bottom:6px}
+.sheet p + p{margin-top:12px}
+.sheet p,.sheet li{max-width:68ch}
+.sub{color:var(--ink-2)}
+.tag{display:inline-block;vertical-align:middle;margin-left:8px;padding:3px 10px;border-radius:999px;background:var(--fill-2);box-shadow:inset 0 0 0 1px var(--line);font:600 12px/1.4 var(--f-body);letter-spacing:.02em;color:var(--ink);white-space:normal}
+
+.grid{display:grid;gap:12px;margin-top:20px}
+.grid-4{grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr))}
+.grid-3{grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.grid-2{grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr))}
+.card{padding:18px;border-radius:var(--r-m);background:var(--fill-1)}
+.card p,.card li{font-size:15px;line-height:1.55;color:var(--ink-2)}
+.card p+p{margin-top:10px}
+.card ul{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+.card li{position:relative;padding-left:18px}
+.card li::before{content:"";position:absolute;left:2px;top:.62em;width:6px;height:6px;background:var(--muted)}
+.state{display:inline-flex;align-items:center;gap:8px;margin-bottom:12px;font:650 13px/1.3 var(--f-body);letter-spacing:.06em;text-transform:uppercase;color:var(--ink)}
+.state::before{content:"";width:10px;height:10px;background:var(--muted)}
+.state-done::before{background:var(--ok)}
+.state-now::before{background:var(--warn)}
+.state-next::before{background:transparent;box-shadow:inset 0 0 0 2px var(--muted)}
+.after{margin-top:16px}
+
+.shots figure{border-radius:var(--r-m);background:var(--fill-1);padding:8px 8px 12px}
+.shots a{display:block;border-radius:10px;overflow:hidden;box-shadow:inset 0 0 0 1px var(--line)}
+.shots img{width:100%;border-radius:10px}
+.shots figcaption{padding:10px 8px 0;font-size:14px;line-height:1.5;color:var(--ink-2)}
+.shot-wide{margin-top:20px;border-radius:var(--r-m);background:var(--fill-1);padding:8px 8px 12px}
+.shot-wide img{width:100%;border-radius:10px}
+.shot-wide figcaption{padding:10px 8px 0;font-size:14px;line-height:1.5;color:var(--ink-2)}
+
+.steps{counter-reset:step;display:grid;grid-template-columns:minmax(0,1fr);gap:14px;margin-top:20px}
+.steps li{counter-increment:step;position:relative;padding-left:48px;min-height:32px}
+.steps li::before{content:counter(step);position:absolute;left:0;top:-2px;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--fill-2);box-shadow:inset 0 0 0 1px var(--line);font:600 14px/1 var(--f-mono);color:var(--ink)}
+.steps b,.plain b,.card b{font-weight:650;color:var(--ink)}
+.plain{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;margin-top:14px}
+.plain li{position:relative;padding-left:22px}
+.plain li::before{content:"";position:absolute;left:2px;top:.6em;width:8px;height:8px;background:var(--accent)}
+.tech{margin-top:20px;padding:14px 16px;border-radius:var(--r-m);background:rgb(0 0 0 / .28);font-size:14px;line-height:1.6;color:var(--ink-2)}
+.tech .mono{color:var(--ink)}
+.block{margin-top:28px}
+.where{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin-top:14px}
+.where dt{font:650 15px/1.5 var(--f-body);color:var(--ink);overflow-wrap:anywhere}
+.where dd{margin:2px 0 0;font-size:15px;line-height:1.55;color:var(--ink-2)}
+.where + p{margin-top:16px}
+.hosts{margin-top:16px;border-radius:var(--r-m);background:rgb(0 0 0 / .28);font-size:14px;line-height:1.6;color:var(--ink-2)}
+.hosts summary{padding:14px 16px;border-radius:var(--r-m);font-weight:600;color:var(--ink);cursor:pointer}
+.hosts[open] summary{margin-bottom:6px}
+.hosts summary:hover{background:var(--fill-1)}
+.hosts > :not(summary){margin-inline:16px}
+.hosts > :last-child{padding-bottom:16px}
+.hosts dl{margin-block:4px 12px}
+.hosts dt{margin-top:10px;font-weight:600;color:var(--ink)}
+.hosts dd{margin:2px 0 0}
+.hosts code{display:inline-block;max-width:100%;margin-right:14px;font:400 .94em/1.7 var(--f-mono);letter-spacing:-.01em;overflow-wrap:anywhere}
+
+.foot{padding-block:28px 48px;font-size:14px;line-height:1.6;color:var(--ink-2)}
+.foot p + p{margin-top:10px}
+.foot .notice{margin:0 0 18px}
+</style>
+</head>
+<body>
+<input class="lang-input" type="radio" name="lang" id="lang-de" checked>
+<input class="lang-input" type="radio" name="lang" id="lang-en">
+<script>
+/* Startsprache: ?lang=en oder ?lang=de in der Adresse, sonst die Sprache des Browsers. Ohne Skript bleibt Deutsch. */
+(function () {
+  var de = document.getElementById('lang-de'), en = document.getElementById('lang-en');
+  var titles = {
+    de: 'Vanta – ein unabhängiger Launcher für Minecraft: Java Edition',
+    en: 'Vanta – an independent launcher for Minecraft: Java Edition'
+  };
+  function apply(lang) {
+    (lang === 'en' ? en : de).checked = true;
+    document.documentElement.lang = lang;
+    document.title = titles[lang];
+  }
+  function remember(lang) {
+    try {
+      var url = new URL(location.href);
+      url.searchParams.set('lang', lang);
+      history.replaceState(null, '', url);
+    } catch (e) { /* etwa bei einer lokal geöffneten Datei: nicht schlimm */ }
+  }
+  var wanted = null;
+  try { wanted = new URLSearchParams(location.search).get('lang'); } catch (e) {}
+  var lang = wanted === 'en' || wanted === 'de' ? wanted
+    : /^de\b/i.test(navigator.language || '') ? 'de' : 'en';
+  apply(lang);
+  de.addEventListener('change', function () { apply('de'); remember('de'); });
+  en.addEventListener('change', function () { apply('en'); remember('en'); });
+  /* Zeigt die Adresse auf einen Abschnitt der anderen Sprache (#sign-in, #anmeldung …), dorthin wechseln. */
+  function followHash() {
+    var id = decodeURIComponent(location.hash.slice(1));
+    var target = id && document.getElementById(id);
+    var block = target && target.closest('.l-de, .l-en');
+    if (!block) return;
+    var needed = block.classList.contains('l-en') ? 'en' : 'de';
+    if (needed !== document.documentElement.lang) { apply(needed); target.scrollIntoView(); }
+  }
+  document.addEventListener('DOMContentLoaded', followHash);
+  window.addEventListener('hashchange', followHash);
+})();
+</script>
+
+<div class="scene" aria-hidden="true">
+<!-- Die Szene ist im Code erzeugt (eigene Arbeit): Sterne, Polarlicht, Sonne und Bergketten aus Rechtecken. -->
+<svg class="scene-art" viewBox="0 0 320 200" preserveAspectRatio="xMidYMax slice" shape-rendering="crispEdges" focusable="false">
+<defs>
+<linearGradient id="sz-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d0714"/><stop offset=".38" stop-color="#2a0d2b"/><stop offset=".62" stop-color="#6d1c4a"/><stop offset=".76" stop-color="#c13a62"/><stop offset=".86" stop-color="#ff7a6b"/></linearGradient>
+<linearGradient id="sz-a1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e24bd0" stop-opacity="0"/><stop offset=".55" stop-color="#e24bd0" stop-opacity=".2"/><stop offset="1" stop-color="#ff86b4" stop-opacity=".6"/></linearGradient>
+<linearGradient id="sz-a2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a5cff" stop-opacity="0"/><stop offset=".5" stop-color="#7a5cff" stop-opacity=".2"/><stop offset="1" stop-color="#b06bff" stop-opacity=".5"/></linearGradient>
+<radialGradient id="sz-glow" cx="214" cy="146" r="70" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#ffd9a8" stop-opacity=".55"/><stop offset="1" stop-color="#ff7a6b" stop-opacity="0"/></radialGradient>
+<linearGradient id="sz-sun" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3d6"/><stop offset="1" stop-color="#ffc48f"/></linearGradient>
+</defs>
+<rect width="320" height="200" fill="url(#sz-sky)"/>
+<g fill="#fff"><rect x="167" y="68" width="1" height="1" opacity="0.55"/><rect x="175" y="61" width="1" height="1" opacity="0.84"/><rect x="66" y="2" width="1" height="1" opacity="0.72"/><rect x="120" y="93" width="1" height="1" opacity="0.55"/><rect x="310" y="111" width="1" height="1" opacity="0.25"/><rect x="82" y="60" width="1" height="1" opacity="0.39"/><rect x="0" y="72" width="1" height="1" opacity="0.68"/><rect x="219" y="12" width="1" height="1" opacity="0.74"/><rect x="172" y="78" width="1" height="1" opacity="0.54"/><rect x="194" y="15" width="1" height="1" opacity="0.77"/><rect x="264" y="105" width="1" height="1" opacity="0.31"/><rect x="221" y="23" width="1" height="1" opacity="0.70"/><rect x="34" y="104" width="1" height="1" opacity="0.66"/><rect x="220" y="15" width="1" height="1" opacity="0.56"/><rect x="168" y="117" width="1" height="1" opacity="0.65"/><rect x="61" y="91" width="1" height="1" opacity="0.49"/><rect x="195" y="115" width="1" height="1" opacity="0.70"/><rect x="163" y="68" width="1" height="1" opacity="0.52"/><rect x="246" y="83" width="1" height="1" opacity="0.83"/><rect x="290" y="0" width="1" height="1" opacity="0.55"/><rect x="6" y="63" width="1" height="1" opacity="0.48"/><rect x="150" y="66" width="1" height="1" opacity="0.39"/><rect x="265" y="40" width="1" height="1" opacity="0.47"/><rect x="78" y="54" width="1" height="1" opacity="0.72"/><rect x="62" y="103" width="1" height="1" opacity="0.43"/><rect x="6" y="116" width="1" height="1" opacity="0.81"/><rect x="217" y="37" width="1" height="1" opacity="0.69"/><rect x="181" y="76" width="1" height="1" opacity="0.80"/><rect x="36" y="105" width="1" height="1" opacity="0.65"/><rect x="2" y="89" width="1" height="1" opacity="0.45"/><rect x="191" y="98" width="1" height="1" opacity="0.74"/><rect x="189" y="99" width="1" height="1" opacity="0.85"/><rect x="81" y="104" width="1" height="1" opacity="0.28"/><rect x="142" y="110" width="1" height="1" opacity="0.65"/><rect x="223" y="113" width="1" height="1" opacity="0.52"/><rect x="272" y="62" width="1" height="1" opacity="0.80"/><rect x="77" y="88" width="1" height="1" opacity="0.67"/><rect x="220" y="72" width="1" height="1" opacity="0.66"/><rect x="15" y="117" width="1" height="1" opacity="0.54"/><rect x="64" y="92" width="1" height="1" opacity="0.26"/><rect x="1" y="63" width="1" height="1" opacity="0.64"/><rect x="79" y="70" width="1" height="1" opacity="0.53"/><rect x="98" y="6" width="1" height="1" opacity="0.72"/><rect x="270" y="47" width="1" height="1" opacity="0.72"/><rect x="314" y="49" width="1" height="1" opacity="0.66"/><rect x="223" y="15" width="1" height="1" opacity="0.72"/><rect x="17" y="13" width="1" height="1" opacity="0.73"/><rect x="138" y="58" width="1" height="1" opacity="0.56"/><rect x="79" y="55" width="1" height="1" opacity="0.36"/><rect x="157" y="41" width="1" height="1" opacity="0.41"/><rect x="70" y="107" width="1" height="1" opacity="0.60"/><rect x="30" y="109" width="1" height="1" opacity="0.51"/><rect x="157" y="94" width="1" height="1" opacity="0.53"/><rect x="183" y="5" width="1" height="1" opacity="0.67"/><rect x="99" y="73" width="1" height="1" opacity="0.36"/><rect x="171" y="100" width="1" height="1" opacity="0.44"/><rect x="80" y="111" width="1" height="1" opacity="0.30"/><rect x="28" y="4" width="1" height="1" opacity="0.83"/><rect x="107" y="15" width="1" height="1" opacity="0.79"/><rect x="166" y="19" width="1" height="1" opacity="0.70"/><rect x="288" y="82" width="1" height="1" opacity="0.39"/><rect x="204" y="18" width="1" height="1" opacity="0.56"/><rect x="189" y="22" width="1" height="1" opacity="0.62"/><rect x="134" y="80" width="1" height="1" opacity="0.73"/><rect x="57" y="64" width="1" height="1" opacity="0.31"/><rect x="271" y="87" width="1" height="1" opacity="0.67"/><rect x="246" y="112" width="1" height="1" opacity="0.60"/><rect x="190" y="28" width="1" height="1" opacity="0.50"/><rect x="102" y="63" width="1" height="1" opacity="0.33"/><rect x="62" y="9" width="1" height="1" opacity="0.77"/><rect x="9" y="76" width="1" height="1" opacity="0.76"/><rect x="253" y="24" width="1" height="1" opacity="0.26"/><rect x="34" y="34" width="1" height="1" opacity="0.37"/><rect x="116" y="15" width="1" height="1" opacity="0.48"/><rect x="300" y="34" width="1" height="1" opacity="0.60"/><rect x="280" y="116" width="1" height="1" opacity="0.79"/><rect x="110" y="38" width="1" height="1" opacity="0.35"/><rect x="185" y="78" width="1" height="1" opacity="0.81"/><rect x="162" y="90" width="1" height="1" opacity="0.29"/><rect x="174" y="55" width="1" height="1" opacity="0.67"/><rect x="190" y="2" width="1" height="1" opacity="0.66"/><rect x="221" y="46" width="1" height="1" opacity="0.59"/><rect x="221" y="80" width="1" height="1" opacity="0.62"/><rect x="263" y="80" width="1" height="1" opacity="0.79"/><rect x="57" y="109" width="1" height="1" opacity="0.77"/><rect x="312" y="111" width="1" height="1" opacity="0.66"/><rect x="19" y="93" width="1" height="1" opacity="0.39"/><rect x="164" y="103" width="1" height="1" opacity="0.84"/><rect x="257" y="11" width="1" height="1" opacity="0.41"/><rect x="273" y="79" width="1" height="1" opacity="0.60"/></g>
+<path class="sz-aurora sz-aurora-a" fill="url(#sz-a2)" d="M-40 -6h2v38h-2zM-38 -6h2v39h-2zM-36 -6h2v37h-2zM-34 -6h2v38h-2zM-32 -6h2v38h-2zM-30 -6h2v38h-2zM-28 -6h2v36h-2zM-26 -6h2v37h-2zM-24 -6h2v37h-2zM-22 -6h2v37h-2zM-20 -6h2v40h-2zM-18 -6h2v41h-2zM-16 -6h2v42h-2zM-14 -6h2v45h-2zM-12 -6h2v47h-2zM-10 -6h2v48h-2zM-8 -6h2v50h-2zM-6 -6h2v50h-2zM-4 -6h2v52h-2zM-2 -6h2v54h-2zM0 -6h2v55h-2zM2 -6h2v56h-2zM4 -6h2v57h-2zM6 -6h2v57h-2zM8 -6h2v60h-2zM10 -6h2v59h-2zM12 -6h2v57h-2zM14 -6h2v56h-2zM16 -6h2v56h-2zM18 -6h2v56h-2zM20 -6h2v56h-2zM22 -6h2v54h-2zM24 -6h2v53h-2zM26 -6h2v54h-2zM28 -6h2v52h-2zM30 -6h2v55h-2zM32 -6h2v53h-2zM34 -6h2v52h-2zM36 -6h2v55h-2zM38 -6h2v55h-2zM40 -6h2v53h-2zM42 -6h2v55h-2zM44 -6h2v56h-2zM46 -6h2v56h-2zM48 -6h2v54h-2zM50 -6h2v54h-2zM52 -6h2v55h-2zM54 -6h2v55h-2zM56 -6h2v53h-2zM58 -6h2v50h-2zM60 -6h2v50h-2zM62 -6h2v49h-2zM64 -6h2v47h-2zM66 -6h2v43h-2zM68 -6h2v42h-2zM70 -6h2v41h-2zM72 -6h2v39h-2zM74 -6h2v37h-2zM76 -6h2v35h-2zM78 -6h2v34h-2zM80 -6h2v35h-2zM82 -6h2v34h-2zM84 -6h2v33h-2zM86 -6h2v33h-2zM88 -6h2v35h-2zM90 -6h2v35h-2zM92 -6h2v33h-2zM94 -6h2v34h-2zM96 -6h2v37h-2zM98 -6h2v36h-2zM100 -6h2v37h-2zM102 -6h2v37h-2zM104 -6h2v38h-2zM106 -6h2v36h-2zM108 -6h2v38h-2zM110 -6h2v37h-2zM112 -6h2v37h-2zM114 -6h2v36h-2zM116 -6h2v35h-2zM118 -6h2v35h-2zM120 -6h2v35h-2zM122 -6h2v33h-2zM124 -6h2v35h-2zM126 -6h2v35h-2zM128 -6h2v36h-2zM130 -6h2v36h-2zM132 -6h2v37h-2zM134 -6h2v37h-2zM136 -6h2v40h-2zM138 -6h2v41h-2zM140 -6h2v42h-2zM142 -6h2v45h-2zM144 -6h2v47h-2zM146 -6h2v48h-2zM148 -6h2v50h-2zM150 -6h2v54h-2zM152 -6h2v55h-2zM154 -6h2v55h-2zM156 -6h2v55h-2zM158 -6h2v56h-2zM160 -6h2v56h-2zM162 -6h2v56h-2zM164 -6h2v55h-2zM166 -6h2v55h-2zM168 -6h2v55h-2zM170 -6h2v56h-2zM172 -6h2v55h-2zM174 -6h2v54h-2zM176 -6h2v55h-2zM178 -6h2v53h-2zM180 -6h2v53h-2zM182 -6h2v55h-2zM184 -6h2v54h-2zM186 -6h2v53h-2zM188 -6h2v55h-2zM190 -6h2v57h-2zM192 -6h2v56h-2zM194 -6h2v57h-2zM196 -6h2v56h-2zM198 -6h2v58h-2zM200 -6h2v59h-2zM202 -6h2v57h-2zM204 -6h2v58h-2zM206 -6h2v56h-2zM208 -6h2v56h-2zM210 -6h2v55h-2zM212 -6h2v53h-2zM214 -6h2v50h-2zM216 -6h2v49h-2zM218 -6h2v47h-2zM220 -6h2v45h-2zM222 -6h2v44h-2zM224 -6h2v42h-2zM226 -6h2v39h-2zM228 -6h2v39h-2zM230 -6h2v36h-2zM232 -6h2v35h-2zM234 -6h2v35h-2zM236 -6h2v34h-2zM238 -6h2v35h-2zM240 -6h2v36h-2zM242 -6h2v35h-2zM244 -6h2v35h-2zM246 -6h2v36h-2zM248 -6h2v37h-2zM250 -6h2v38h-2zM252 -6h2v37h-2zM254 -6h2v38h-2zM256 -6h2v37h-2zM258 -6h2v37h-2zM260 -6h2v38h-2zM262 -6h2v35h-2zM264 -6h2v35h-2zM266 -6h2v36h-2zM268 -6h2v35h-2zM270 -6h2v34h-2zM272 -6h2v34h-2zM274 -6h2v33h-2zM276 -6h2v33h-2zM278 -6h2v33h-2zM280 -6h2v34h-2zM282 -6h2v34h-2zM284 -6h2v35h-2zM286 -6h2v37h-2zM288 -6h2v36h-2zM290 -6h2v40h-2zM292 -6h2v41h-2zM294 -6h2v42h-2zM296 -6h2v46h-2zM298 -6h2v47h-2zM300 -6h2v48h-2zM302 -6h2v51h-2zM304 -6h2v51h-2zM306 -6h2v52h-2zM308 -6h2v54h-2zM310 -6h2v55h-2zM312 -6h2v55h-2zM314 -6h2v56h-2zM316 -6h2v55h-2zM318 -6h2v53h-2zM320 -6h2v54h-2zM322 -6h2v52h-2zM324 -6h2v52h-2zM326 -6h2v53h-2zM328 -6h2v53h-2zM330 -6h2v54h-2zM332 -6h2v53h-2zM334 -6h2v52h-2zM336 -6h2v53h-2zM338 -6h2v55h-2zM340 -6h2v56h-2zM342 -6h2v56h-2zM344 -6h2v56h-2zM346 -6h2v57h-2zM348 -6h2v59h-2zM350 -6h2v59h-2zM352 -6h2v58h-2zM354 -6h2v60h-2zM356 -6h2v59h-2zM358 -6h2v57h-2z"/>
+<path class="sz-aurora sz-aurora-b" fill="url(#sz-a1)" d="M-40 8h2v50h-2zM-38 8h2v50h-2zM-36 8h2v50h-2zM-34 8h2v54h-2zM-32 8h2v54h-2zM-30 8h2v56h-2zM-28 8h2v58h-2zM-26 8h2v61h-2zM-24 8h2v64h-2zM-22 8h2v64h-2zM-20 8h2v66h-2zM-18 8h2v65h-2zM-16 8h2v66h-2zM-14 8h2v63h-2zM-12 8h2v63h-2zM-10 8h2v61h-2zM-8 8h2v59h-2zM-6 8h2v59h-2zM-4 8h2v57h-2zM-2 8h2v55h-2zM0 8h2v54h-2zM2 8h2v55h-2zM4 8h2v54h-2zM6 8h2v54h-2zM8 8h2v55h-2zM10 8h2v54h-2zM12 8h2v55h-2zM14 8h2v54h-2zM16 8h2v55h-2zM18 8h2v54h-2zM20 8h2v53h-2zM22 8h2v51h-2zM24 8h2v47h-2zM26 8h2v46h-2zM28 8h2v42h-2zM30 8h2v43h-2zM32 8h2v40h-2zM34 8h2v40h-2zM36 8h2v37h-2zM38 8h2v39h-2zM40 8h2v39h-2zM42 8h2v39h-2zM44 8h2v42h-2zM46 8h2v42h-2zM48 8h2v45h-2zM50 8h2v46h-2zM52 8h2v47h-2zM54 8h2v48h-2zM56 8h2v47h-2zM58 8h2v49h-2zM60 8h2v47h-2zM62 8h2v49h-2zM64 8h2v49h-2zM66 8h2v47h-2zM68 8h2v46h-2zM70 8h2v49h-2zM72 8h2v47h-2zM74 8h2v50h-2zM76 8h2v51h-2zM78 8h2v54h-2zM80 8h2v54h-2zM82 8h2v56h-2zM84 8h2v60h-2zM86 8h2v60h-2zM88 8h2v63h-2zM90 8h2v65h-2zM92 8h2v65h-2zM94 8h2v65h-2zM96 8h2v65h-2zM98 8h2v65h-2zM100 8h2v62h-2zM102 8h2v60h-2zM104 8h2v61h-2zM106 8h2v58h-2zM108 8h2v56h-2zM110 8h2v55h-2zM112 8h2v55h-2zM114 8h2v56h-2zM116 8h2v55h-2zM118 8h2v57h-2zM120 8h2v56h-2zM122 8h2v57h-2zM124 8h2v57h-2zM126 8h2v56h-2zM128 8h2v54h-2zM130 8h2v55h-2zM132 8h2v53h-2zM134 8h2v50h-2zM136 8h2v48h-2zM138 8h2v44h-2zM140 8h2v44h-2zM142 8h2v41h-2zM144 8h2v40h-2zM146 8h2v39h-2zM148 8h2v39h-2zM150 8h2v39h-2zM152 8h2v39h-2zM154 8h2v40h-2zM156 8h2v42h-2zM158 8h2v43h-2zM160 8h2v45h-2zM162 8h2v44h-2zM164 8h2v45h-2zM166 8h2v48h-2zM168 8h2v47h-2zM170 8h2v48h-2zM172 8h2v47h-2zM174 8h2v47h-2zM176 8h2v47h-2zM178 8h2v46h-2zM180 8h2v46h-2zM182 8h2v46h-2zM184 8h2v47h-2zM186 8h2v50h-2zM188 8h2v51h-2zM190 8h2v54h-2zM192 8h2v53h-2zM194 8h2v57h-2zM196 8h2v59h-2zM198 8h2v61h-2zM200 8h2v64h-2zM202 8h2v63h-2zM204 8h2v65h-2zM206 8h2v64h-2zM208 8h2v63h-2zM210 8h2v61h-2zM212 8h2v61h-2zM214 8h2v60h-2zM216 8h2v59h-2zM218 8h2v59h-2zM220 8h2v57h-2zM222 8h2v55h-2zM224 8h2v58h-2zM226 8h2v58h-2zM228 8h2v56h-2zM230 8h2v56h-2zM232 8h2v59h-2zM234 8h2v57h-2zM236 8h2v57h-2zM238 8h2v58h-2zM240 8h2v57h-2zM242 8h2v55h-2zM244 8h2v52h-2zM246 8h2v49h-2zM248 8h2v48h-2zM250 8h2v46h-2zM252 8h2v44h-2zM254 8h2v43h-2zM256 8h2v41h-2zM258 8h2v39h-2zM260 8h2v40h-2zM262 8h2v39h-2zM264 8h2v41h-2zM266 8h2v42h-2zM268 8h2v41h-2zM270 8h2v42h-2zM272 8h2v44h-2zM274 8h2v47h-2zM276 8h2v47h-2zM278 8h2v47h-2zM280 8h2v45h-2zM282 8h2v46h-2zM284 8h2v46h-2zM286 8h2v45h-2zM288 8h2v44h-2zM290 8h2v44h-2zM292 8h2v44h-2zM294 8h2v45h-2zM296 8h2v45h-2zM298 8h2v49h-2zM300 8h2v49h-2zM302 8h2v51h-2zM304 8h2v54h-2zM306 8h2v58h-2zM308 8h2v59h-2zM310 8h2v61h-2zM312 8h2v63h-2zM314 8h2v64h-2zM316 8h2v64h-2zM318 8h2v63h-2zM320 8h2v63h-2zM322 8h2v61h-2zM324 8h2v61h-2zM326 8h2v58h-2zM328 8h2v58h-2zM330 8h2v57h-2zM332 8h2v59h-2zM334 8h2v56h-2zM336 8h2v56h-2zM338 8h2v59h-2zM340 8h2v60h-2zM342 8h2v58h-2zM344 8h2v61h-2zM346 8h2v60h-2zM348 8h2v60h-2zM350 8h2v59h-2zM352 8h2v56h-2zM354 8h2v54h-2zM356 8h2v52h-2zM358 8h2v51h-2z"/>
+<path fill="#8f2a5a" d="M0 200V134H6V130H10V132H14V132H17V132H21V134H27V138H30V138H36V138H42V136H45V138H50V132H54V134H57V130H63V134H68V130H71V136H75V136H81V138H87V144H91V144H94V148H98V146H102V150H105V152H108V150H112V150H117V148H122V146H128V142H134V144H137V140H143V138H149V144H153V140H159V146H162V142H168V142H173V142H179V140H183V142H186V136H192V136H198V132H201V130H207V126H211V130H216V128H221V134H224V132H229V138H234V136H240V142H245V142H251V142H254V142H257V142H260V138H266V140H271V138H276V140H282V140H287V144H293V144H297V146H300V148H303V148H309V150H314V152H320V200Z"/>
+<path fill="#8f2a5a" d="M140 123h4v4h-4zM138 127h8v4h-8zM136 131h12v4h-12zM134 135h16v4h-16zM78 123h4v4h-4zM76 127h8v4h-8zM74 131h12v4h-12zM72 135h16v4h-16zM148 126h4v4h-4zM146 130h8v4h-8zM144 134h12v4h-12zM88 116h4v4h-4zM86 120h8v4h-8zM84 124h12v4h-12zM82 128h16v4h-16zM80 132h20v4h-20zM78 136h24v4h-24zM238 127h4v4h-4zM236 131h8v4h-8zM234 135h12v4h-12zM268 117h4v4h-4zM266 121h8v4h-8zM264 125h12v4h-12zM262 129h16v4h-16zM260 133h20v4h-20zM258 137h24v4h-24zM30 121h4v4h-4zM28 125h8v4h-8zM26 129h12v4h-12zM24 133h16v4h-16zM22 137h20v4h-20z"/>
+<rect width="320" height="200" fill="url(#sz-glow)" shape-rendering="auto"/>
+<path fill="url(#sz-sun)" d="M214 122h0v2h0zM204 124h20v2h-20zM200 126h28v2h-28zM198 128h32v2h-32zM196 130h36v2h-36zM194 132h40v2h-40zM194 134h40v2h-40zM192 136h44v2h-44zM192 138h44v2h-44zM190 140h48v2h-48zM190 142h48v2h-48zM190 144h48v2h-48zM190 146h48v2h-48zM190 148h48v2h-48zM190 150h48v2h-48z"/>
+<path fill="#5f1a45" d="M170 132h40v2h-40zM202 138h62v2h-62zM156 144h44v2h-44zM230 128h26v2h-26z"/>
+<path fill="#5f1a45" d="M0 200V154H2V152H5V154H10V154H15V156H19V160H24V160H26V164H30V166H35V168H39V168H43V168H48V170H51V164H55V166H58V162H60V162H65V162H68V162H72V160H77V162H80V162H82V160H84V164H87V162H89V160H94V162H96V158H101V156H106V154H109V150H113V150H116V152H118V150H121V150H124V154H126V154H128V156H132V156H134V160H136V160H139V160H141V164H146V162H149V164H153V162H157V164H161V162H166V160H170V160H172V162H177V162H181V164H185V168H189V168H192V170H194V168H197V168H202V162H206V162H208V162H210V158H214V156H218V152H221V150H223V152H225V154H230V154H232V156H237V158H241V156H244V158H248V156H253V156H258V156H260V158H264V158H266V156H270V156H272V156H276V158H281V160H286V166H288V166H290V166H293V166H296V168H300V168H302V172H305V168H308V166H313V162H315V166H318V162H320V200Z"/>
+<path fill="#5f1a45" d="M152 149h4v4h-4zM150 153h8v4h-8zM148 157h12v4h-12zM112 143h4v4h-4zM110 147h8v4h-8zM108 151h12v4h-12zM106 155h16v4h-16zM142 148h4v4h-4zM140 152h8v4h-8zM138 156h12v4h-12zM286 145h4v4h-4zM284 149h8v4h-8zM282 153h12v4h-12zM280 157h16v4h-16zM80 145h4v4h-4zM78 149h8v4h-8zM76 153h12v4h-12zM74 157h16v4h-16zM86 142h4v4h-4zM84 146h8v4h-8zM82 150h12v4h-12zM80 154h16v4h-16z"/>
+<path fill="#2c0c26" d="M0 200V176H3V180H7V182H11V182H15V180H19V178H23V176H26V174H28V172H30V170H32V170H35V170H39V172H42V170H46V174H50V170H54V172H57V172H61V168H63V166H67V168H71V168H73V170H76V172H79V174H81V174H83V178H87V180H90V182H92V184H94V184H97V182H100V178H103V178H106V176H108V174H110V176H113V174H117V174H119V176H121V174H125V176H129V174H133V172H135V172H137V172H140V168H143V166H145V166H148V164H151V168H154V168H158V172H162V174H164V176H166V180H169V180H173V178H175V178H179V178H181V178H184V176H188V174H191V178H195V176H199V180H202V178H206V178H208V178H211V178H213V174H216V174H218V172H221V168H224V166H226V166H229V168H231V166H235V168H237V168H240V170H244V174H247V174H250V176H254V172H257V176H261V174H263V176H265V174H268V174H270V174H274V178H277V180H281V182H284V184H286V182H290V182H293V178H296V176H300V172H302V172H306V168H310V168H314V170H318V170H320V200Z"/>
+<path fill="#140711" d="M0 200V186H3V186H7V182H11V184H13V182H17V184H20V188H23V190H27V192H31V194H35V190H38V188H42V190H44V190H48V188H50V190H52V190H54V192H56V190H60V188H62V186H65V186H68V184H72V182H75V184H77V184H81V186H84V188H87V188H90V190H94V188H96V188H100V188H104V190H108V190H112V194H115V194H119V192H122V190H125V190H127V186H131V186H133V186H136V182H140V184H143V186H146V186H148V188H151V188H153V186H157V186H160V186H162V186H164V188H168V188H171V190H173V192H175V192H177V194H180V194H184V190H187V190H191V188H194V186H198V186H200V188H204V188H206V188H209V186H212V186H214V184H217V184H220V184H224V184H228V186H230V188H232V190H235V192H239V194H241V192H244V190H247V190H249V190H253V190H255V190H258V190H261V190H263V190H267V190H270V190H273V186H277V186H281V182H284V182H286V182H288V184H292V186H295V188H297V190H300V190H302V190H305V190H307V188H309V188H313V188H317V190H320V200Z"/>
+</svg>
+</div>
+
+<a class="vh l-de" href="#inhalt-de">Zum Inhalt springen</a>
+<a class="vh l-en" href="#content-en">Skip to content</a>
+
+<header class="top wrap">
+  <a class="brand" href="#">
+    <svg viewBox="0 0 6 6" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><path d="M0 0h1v2H0zM5 0h1v2H5zM1 2h1v2H1zM4 2h1v2H4zM2 4h2v2H2z"/></svg>
+    Vanta
+  </a>
+  <nav class="nav l-de" aria-label="Abschnitte">
+    <div class="pill">
+      <a href="#ueber">Über Vanta</a>
+      <a href="#stand">Stand</a>
+      <a href="#bilder">Bilder</a>
+      <a href="#anmeldung">Anmeldung</a>
+      <a href="#daten">Daten</a>
+      <a href="#quellcode">Quellcode</a>
+      <a href="#kontakt">Kontakt</a>
+    </div>
+  </nav>
+  <nav class="nav l-en" aria-label="Sections">
+    <div class="pill">
+      <a href="#about">About</a>
+      <a href="#status">Status</a>
+      <a href="#screenshots">Screenshots</a>
+      <a href="#sign-in">Sign-in</a>
+      <a href="#data">Data</a>
+      <a href="#source">Source</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </nav>
+  <div class="pill" role="group" aria-label="Sprache / Language">
+    <label for="lang-de" lang="de">Deutsch</label>
+    <label for="lang-en" lang="en">English</label>
+  </div>
+</header>
+
+<!-- =====================================================================================
+     DEUTSCH
+     ===================================================================================== -->
+<main>
+<div class="l-de" id="inhalt-de" lang="de">
+  <section class="hero">
+    <div class="wrap"><div class="hero-in">
+      <p class="chip">In Entwicklung · kein öffentlicher Download</p>
+      <h1>Vanta</h1>
+      <p class="lead">Ein unabhängiger Launcher für Minecraft: Java Edition. Instanzen, Mods und fertige Pakete an einem Ort, für Windows.</p>
+      <div class="notice">
+        <p class="notice-official" lang="en">NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.</p>
+        <p class="notice-own">Vanta ist kein offizielles Minecraft-Produkt. Es ist von Mojang und Microsoft weder genehmigt noch mit ihnen verbunden.</p>
+      </div>
+    </div></div>
+  </section>
+
+  <div class="rest">
+    <div class="wrap">
+
+      <section class="sheet" id="ueber">
+        <h2>Was Vanta ist</h2>
+        <p>Vanta ist ein Launcher: ein Programm, das Minecraft: Java Edition einrichtet und startet. Es hält mehrere Einrichtungen des Spiels getrennt („Instanzen“, jede mit eigener Version, eigenen Mods und eigenem Ordner), installiert Mods und legt aus fertigen Mod-Zusammenstellungen mit einem Klick eine Instanz an. Fertig ist Vanta noch nicht, und spielen kann damit noch niemand; wie weit es ist, steht unter <a href="#stand">Stand</a>.</p>
+        <p>Die Zusammenstellungen sind Listen: Die Mods selbst lädt Vanta erst beim Einrichten von Modrinth. Vanta liefert weder Mods noch ein verändertes Spiel mit.</p>
+        <p>Vanta ist das Hobbyprojekt einer Privatperson, DanielDonx. Gedacht ist es für den eigenen Gebrauch und für ein paar Freunde. Gestaltung und Grafiken sind vollständig selbst gemacht, der Code ist neu geschrieben und baut auf offenen Bausteinen wie Tauri und React auf. Vanta läuft unter Windows 11 (64 Bit), auf Deutsch und Englisch.</p>
+        <div class="grid grid-4">
+          <div class="card"><h3>Kostenlos</h3><p>Vanta kostet nichts. Es gibt nichts zu kaufen und nichts freizuschalten.</p></div>
+          <div class="card"><h3>Kein Shop</h3><p>Keine Bezahlfunktionen, keine Kosmetik, keine Umhänge (Capes).</p></div>
+          <div class="card"><h3>Keine Werbung</h3><p>Weder in der App noch auf dieser Seite.</p></div>
+          <div class="card"><h3>Keine Telemetrie</h3><p>Vanta sendet nichts an den Entwickler. Deine Spielzeit zählt es nur für dich, auf deinem PC.</p></div>
+        </div>
+      </section>
+
+      <!-- STAND: Diesen Abschnitt und das Datum nachführen, sobald sich an der App etwas ändert. -->
+      <section class="sheet" id="stand">
+        <h2>Stand <span class="tag">27. Dezember 2026</span></h2>
+        <p>Vanta ist noch nicht fertig. Einen öffentlichen Download gibt es nicht, und spielen kann mit Vanta noch niemand: Mojang muss die Anmeldung erst freischalten.</p>
+        <div class="grid grid-3">
+          <div class="card">
+            <p class="state state-done">Gebaut und getestet</p>
+            <ul>
+              <li><b>Die Oberfläche:</b> alle Seiten, auf Deutsch und Englisch, verbunden mit dem Kern.</li>
+              <li><b>Der Kern:</b> Er lädt das Spiel und das passende Java von Mojang, richtet Fabric, Quilt und NeoForge ein, installiert Mods und Modpacks von Modrinth und startet das Spiel. Das echte Spiel hat Vanta noch nie gestartet; in den Tests steht ein kleines Ersatzprogramm an seiner Stelle.</li>
+              <li><b>Die Anmeldung mit Microsoft,</b> so wie sie <a href="#anmeldung">weiter unten</a> beschrieben ist. Getestet ist sie nur an Nachbauten der Dienste auf dem PC des Entwicklers. An den echten Diensten wurde sie noch nie benutzt.</li>
+              <li><b>Ein Installer für Windows.</b> Öffentlich angeboten wird er nicht.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <p class="state state-now">Als Nächstes</p>
+            <ul>
+              <li><b>Die letzten Prüfungen:</b> Vanta wird noch einmal ganz durchgesehen und nachgebessert.</li>
+              <li><b>Die Freigabe durch Mojang:</b> Mojang prüft jeden neuen Launcher von Hand. Bis dahin lehnen die Minecraft-Dienste die Anmeldung ab, und ohne Anmeldung startet Vanta kein Spiel.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <p class="state state-next">Geplant</p>
+            <ul>
+              <li><b>Die ersten Ein-Klick-Pakete.</b> Das Einrichten ist gebaut, die Liste der Pakete ist noch leer. Dazu kommen zwei eigene Mods des Entwicklers (Prism und SkyLyrics) als freiwillige, kostenlose Extras.</li>
+              <li>Ob Vanta auch Forge einrichtet, ist offen. Heute lehnt es Forge ab.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="sheet" id="bilder">
+        <h2>Bilder</h2>
+        <p class="sub">So sieht die Oberfläche heute aus. Alle Bilder stammen aus Vanta selbst und zeigen Beispieldaten: Konto, Instanzen, Pakete und Zahlen sind erfunden. Die Landschaften erzeugt Vanta im Code, eine je Instanz.</p>
+        <div class="grid grid-2 shots">
+          <figure>
+            <a href="bilder/start-de.webp"><img src="bilder/start-de.webp" width="1280" height="800" loading="lazy" decoding="async" alt="Startseite von Vanta: eine gepixelte Abendlandschaft füllt das Fenster. Darüber der Name der Instanz „PvP Arena“, ein großer Knopf „Spielen“ und unten eine Leiste mit sechs Instanzen."></a>
+            <figcaption><b>Start.</b> Die gewählte Instanz füllt das Fenster, der Spielen-Knopf ist immer erreichbar. Die Instanz mit Forge ist nur ein Beispiel.</figcaption>
+          </figure>
+          <figure>
+            <a href="bilder/instanz-de.webp"><img src="bilder/instanz-de.webp" width="1280" height="800" loading="lazy" decoding="async" alt="Instanz-Seite: oben Spielversion, Java, Arbeitsspeicher und Ordner. Darunter zwei Listen mit Mods: „Vom Paket verwaltet“ und „Selbst hinzugefügt“."></a>
+            <figcaption><b>Instanz.</b> Was ein Paket verwaltet und was du selbst hinzugefügt hast, bleibt getrennt.</figcaption>
+          </figure>
+          <figure>
+            <a href="bilder/entdecken-de.webp"><img src="bilder/entdecken-de.webp" width="1280" height="800" loading="lazy" decoding="async" alt="Seite „Entdecken“: ein Suchfeld, Filter für Mods, Modpacks, Ressourcenpakete und Shader, eine Auswahl für die Reihenfolge und Karten mit Mods. Vier haben einen Knopf „Installieren“, bei zweien steht, dass der Mod schon im Paket steckt."></a>
+            <figcaption><b>Entdecken.</b> Mods, Ressourcenpakete und Shader, passend zur gewählten Instanz. In der App kommt die Liste von Modrinth. Die bekannten Mods im Bild sind nur Beispiele, ihre Symbole und Zahlen Platzhalter.</figcaption>
+          </figure>
+          <figure>
+            <a href="bilder/pakete-de.webp"><img src="bilder/pakete-de.webp" width="1280" height="800" loading="lazy" decoding="async" alt="Seite „Pakete“: sechs fertige Mod-Sets wie „FPS-Boost“ und „Vanilla+“, jedes mit einem Knopf zum Installieren; rechts zwei eigene Extras von DanielDonx."></a>
+            <figcaption><b>Pakete.</b> Fertige Mod-Sets, die mit einem Klick eine neue Instanz anlegen. Die Pakete im Bild sind Beispiele; die echten entstehen noch.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="sheet" id="anmeldung">
+        <h2>So läuft die Anmeldung ab <span class="tag">Gebaut · wartet auf Mojangs Freigabe</span></h2>
+        <p>Zum Spielen brauchst du dein Microsoft-Konto. Die Anmeldung läuft vollständig über Microsoft, in deinem eigenen Browser:</p>
+        <ol class="steps">
+          <li>Du klickst in Vanta auf „Mit Microsoft anmelden“. Vanta öffnet die Anmeldeseite von Microsoft <b>in deinem normalen Browser</b>, nicht in einem eigenen Fenster.</li>
+          <li>Du meldest dich bei Microsoft an. <b>Dein Passwort gibst du nur dort ein; Vanta sieht es nie.</b></li>
+          <li>Microsoft fragt dich, ob Vanta dich bei Xbox Live anmelden darf. Erst nach deinem Ja schickt Microsoft einen einmaligen Code zurück, und zwar an eine Adresse auf deinem eigenen PC, nicht an einen Server von Vanta. Dort hört Vanta nur zu, solange die Anmeldung läuft, höchstens zehn Minuten. Den Code tauscht es direkt bei Microsoft gegen Anmeldeschlüssel (Token).</li>
+          <li>Mit diesem Token meldet Vanta dich bei Xbox Live und danach bei den Minecraft-Diensten an.</li>
+          <li>Vanta fragt die Minecraft-Dienste, <b>ob du Minecraft: Java Edition spielen darfst,</b> weil du es gekauft hast oder über den Game Pass, und liest aus deinem Profil den Spielernamen und die UUID.</li>
+          <li>Zwei Token legt Vanta in der <b>Windows-Anmelde&shy;informations&shy;verwaltung</b> ab, dem geschützten Speicher von Windows: eines für die Minecraft-Dienste und eines, mit dem es die Anmeldung erneuert. In eine Datei schreibt Vanta sie nie. Läuft das erste bald ab, holt Vanta vor dem Spielstart ein neues. Beim Abmelden löscht es beide.</li>
+        </ol>
+
+        <figure class="shot-wide">
+          <img src="bilder/anmelden-de.webp" width="1280" height="800" loading="lazy" decoding="async" alt="Erster Start von Vanta: „Willkommen bei Vanta“, darunter ein großer Knopf „Mit Microsoft anmelden“, daneben „Erste Instanz anlegen“ und der Satz „Zum Spielen brauchst du dein Microsoft-Konto.“">
+          <figcaption>Der erste Start. Der Knopf öffnet die Anmeldeseite von Microsoft im Browser.</figcaption>
+        </figure>
+
+        <div class="block">
+          <h3>Nur wer das Spiel besitzt, kann spielen</h3>
+          <p>Vanta startet das Spiel nur für Konten, die Minecraft: Java Edition besitzen oder über den Game Pass spielen dürfen. Das fragt Vanta die Minecraft-Dienste vor jedem einzelnen Start; ohne ihre Antwort startet nichts, also auch nicht ohne Internet. Es gibt keine Offline-Konten, keine „gecrackten“ Konten, keinen Demo-Modus und keinen Testmodus, der diese Prüfung umgeht. Das Spiel selbst gibt es bei Mojang auf <a href="https://www.minecraft.net/" rel="noopener noreferrer">minecraft.net</a>.</p>
+        </div>
+
+        <div class="block">
+          <h3>Was Vanta nie tut</h3>
+          <ul class="plain">
+            <li>Vanta bietet <b>keine Offline- oder Cracked-Konten</b> und keine fremden Anmeldedienste an.</li>
+            <li>Vanta benutzt <b>nur seine eigene Anwendungskennung</b> bei Microsoft, nie die eines anderen Launchers.</li>
+            <li>Vanta <b>liefert keine Spieldateien mit</b> und verteilt keine veränderten Spielversionen. Das Spiel wird beim Einrichten direkt von Mojangs Servern geladen.</li>
+            <li>In Vanta stecken <b>keine Logos, Grafiken, Schriften oder Sounds</b> von Mojang oder Microsoft.</li>
+            <li>Vanta verkauft nichts: keine Umhänge, keine Kosmetik, keine Vorteile im Spiel.</li>
+          </ul>
+        </div>
+
+        <p class="tech">Für alle, die es genau wissen wollen: OAuth 2.0 Authorization Code Flow mit PKCE über den Systembrowser (Microsoft Identity Platform, Endpunkt <span class="mono">/consumers</span>, Scope <span class="mono">XboxLive.signin offline_access</span>), als öffentlicher Client ohne Client-Secret und mit eigener Anwendungs-ID; zurück geht es an <span class="mono">http://localhost</span> mit einem freien Port. Danach Xbox Live, XSTS und <span class="mono">api.minecraftservices.com</span> (Anmeldung, Besitzprüfung, Profil).</p>
+      </section>
+
+      <section class="sheet" id="daten">
+        <h2>Was mit deinen Daten passiert</h2>
+        <p>Kurz gesagt: Vanta sammelt nichts. Was Vanta speichert, liegt auf deinem PC; nach außen geht nur, was die unten genannten Dienste für ihre Aufgabe brauchen. Vanta hat keinen eigenen Server, keine eigenen Benutzerkonten und keine Auswertung.</p>
+        <ul class="plain">
+          <li><b>Dein Passwort</b> gibst du nur auf der Seite von Microsoft ein. Vanta bekommt es nie zu sehen.</li>
+          <li><b>Die Anmelde-Token</b> schickt Vanta nur an die Dienste von Microsoft, Xbox und Minecraft, für die sie gedacht sind. Beim Start bekommt das Spiel sein Sitzungs-Token von Vanta, wie bei jedem Launcher; ohne das könnte es dich nicht bei Servern anmelden.</li>
+          <li><b>Logs</b> bleiben auf deinem PC. Aus dem Log, das Vanta dir zeigt und kopieren lässt, sind Token, Sitzungskennungen und dein Windows-Benutzername schon entfernt. Solange ein Spiel läuft, liegt seine Ausgabe noch unbereinigt in der Instanz; ist es zu Ende, schreibt Vanta sie bereinigt neu. Was das Spiel selbst in seine Ordner <span class="mono">logs</span> und <span class="mono">crash-reports</span> schreibt, ändert Vanta nicht. Alte Spielversionen schreiben ihr Sitzungs-Token in ihre Ausgabe und in ihr Log: Sieh nach, bevor du etwas weitergibst.</li>
+          <li><b>An den Entwickler wird nichts gesendet.</b></li>
+        </ul>
+        <div class="block">
+          <h3>Was auf deinem PC liegt</h3>
+          <dl class="where">
+            <div><dt class="mono">%APPDATA%\Vanta</dt><dd>Fast alles: je Instanz ein Ordner mit Mods, Welten und Screenshots, dazu die gemeinsamen Spieldateien mit Java, ein Zwischenspeicher, Vantas letzte zehn Logs und ein Verlauf. Zu deinem Konto stehen hier Spielername, UUID, Xbox-Kennung, ob dir das Spiel gehört und wann du dich angemeldet hast, aber kein Token. Enthält der Weg zu diesem Ordner Zeichen, die Java nicht lesen kann, nimmt Vanta stattdessen <span class="mono">%ProgramData%\Vanta-…</span>.</dd></div>
+            <div><dt class="mono">%LOCALAPPDATA%\io.github.danieldonx.vanta</dt><dd>Der Speicher des Fensters, darin die Einstellungen der Oberfläche.</dd></div>
+            <div><dt>Windows-Anmelde&shy;informations&shy;verwaltung</dt><dd>Die beiden Token, in Einträgen, die mit <span class="mono">Vanta/account/</span> beginnen.</dd></div>
+          </dl>
+          <p><b>Meldest du dich ab,</b> löscht Vanta die Token und die Angaben zu deinem Konto. Instanzen, Spieldateien und Logs bleiben; in den Logs des Spiels kann dein Spielername stehen. Die Erlaubnis, die du Vanta bei Microsoft gegeben hast, nimmst du in deinem Microsoft-Konto zurück.</p>
+          <p><b>Löschst du eine Instanz,</b> ist ihr ganzer Ordner weg, auch die Welten und Screenshots darin, ohne Umweg über den Papierkorb. Gemeinsame Spieldateien bleiben, weil andere Instanzen sie brauchen können.</p>
+        </div>
+        <div class="block">
+          <h3>Mit wem Vanta spricht</h3>
+          <p class="sub">Vanta verbindet sich nur mit den Diensten, die es für seine Aufgabe braucht. Jeder davon sieht dabei deine IP-Adresse, wie bei jeder Verbindung im Internet, und dass Vanta fragt. Kommt ein Dienst dazu, steht er hier, bevor er in der App ist.</p>
+          <div class="grid grid-2">
+            <div class="card"><h3>Microsoft und Xbox Live</h3><p>Für die Anmeldung mit deinem Microsoft-Konto. Ist sie beim Öffnen von Vanta abgelaufen, erneuert Vanta sie einmal von selbst.</p></div>
+            <div class="card"><h3>Mojang</h3><p>Für Besitzprüfung und Profil vor jedem Spielstart sowie für die Spieldateien und das passende Java. Beim Öffnen holt Vanta die Listen der Spielversionen und der Java-Fassungen.</p></div>
+            <div class="card"><h3>Modrinth</h3><p>Für die Suche nach Mods, deren Download und Updates. Dabei gehen hin: deine Suchwörter; wonach du filterst und ordnest; wie weit du in der Liste bist; Spielversion und Mod-Loader, für die du suchst; die Kennungen der Projekte, nach deren Namen, Bildern oder Versionen Vanta fragt; und die Prüfsummen der Dateien in deinen Ordnern für Mods, Ressourcenpakete und Shader; daran erkennt Modrinth, welche es sind. Nach Updates sucht Vanta von selbst: kurz nach dem Öffnen, dann für jede Instanz höchstens alle sechs Stunden, und einmal gleich, wenn du selbst eine Mod in den Ordner gelegt hast. Vanta nennt sich dort mit Namen, Version und einer Kontaktangabe des Projekts, wie Modrinth es verlangt. Dein Konto nennt es nicht.</p><p>Die Bilder der Projekte, in der Suche und neben dem, was du installiert hast, lädt Vanta ebenfalls von dort (<span class="mono">cdn.modrinth.com</span>). Sie bleiben im Zwischenspeicher auf deinem PC; werden es mehr als 64 MB, löscht Vanta die ältesten.</p></div>
+            <div class="card"><h3>Die Mod-Loader</h3><p>Fabric, Quilt und NeoForge: für die Dateien des gewählten Loaders, von den Servern des jeweiligen Projekts. Nennt ein Loader eine Datei auf den Servern von Forge, darf Vanta sie dort holen.</p></div>
+            <div class="card"><h3>GitHub und GitLab</h3><p>Nur für Modpacks: Manche nennen einzelne Dateien, die nicht bei Modrinth liegen, sondern dort. Dann lädt Vanta sie von dort.</p></div>
+            <div class="card"><h3>Die Server aus deinen Server-Listen</h3><p>Für die Anzeige, ob ein Spielserver da ist und wie viele auf ihm spielen. Gefragt werden nur die Server, die in den Server-Listen deiner Instanzen stehen, weil du sie eingetragen hast oder ein Modpack sie mitbringt: wenn Vanta Server anzeigt (auf der Startseite und in der Suche) und jeder höchstens einmal in der Minute. Der Server erfährt dabei deine IP-Adresse und unter welchem Namen er gefragt wurde, sonst nichts über dich.</p></div>
+          </div>
+          <details class="hosts">
+            <summary>Alle Adressen im Einzelnen</summary>
+            <p>Andere Adressen fragt Vanta von sich aus nicht, außer den Servern aus deinen Server-Listen. Ein automatischer Test vergleicht diese Liste mit dem Code.</p>
+            <dl>
+              <dt>Microsoft und Xbox Live</dt>
+              <dd><code>login.microsoftonline.com</code> <code>user.auth.xboxlive.com</code> <code>xsts.auth.xboxlive.com</code></dd>
+              <dt>Mojang</dt>
+              <dd><code>api.minecraftservices.com</code> <code>piston-meta.mojang.com</code> <code>piston-data.mojang.com</code> <code>launchermeta.mojang.com</code> <code>launcher.mojang.com</code> <code>libraries.minecraft.net</code> <code>resources.download.minecraft.net</code></dd>
+              <dt>Modrinth</dt>
+              <dd><code>api.modrinth.com</code> <code>cdn.modrinth.com</code></dd>
+              <dt>Fabric, Quilt, NeoForge und Forge</dt>
+              <dd><code>meta.fabricmc.net</code> <code>maven.fabricmc.net</code> <code>meta.quiltmc.org</code> <code>maven.quiltmc.org</code> <code>maven.neoforged.net</code> <code>maven.minecraftforge.net</code> <code>files.minecraftforge.net</code></dd>
+              <dt>Dateien aus Modpacks</dt>
+              <dd><code>github.com</code> <code>raw.githubusercontent.com</code> <code>gitlab.com</code></dd>
+            </dl>
+            <p>Einer dieser Dienste kann Vanta beim Laden an eine weitere Adresse schicken, so wie GitHub es bei Downloads tut. Dem folgt Vanta höchstens fünfmal und nur verschlüsselt (HTTPS). Bei der Anmeldung folgt es nie.</p>
+          </details>
+          <p class="after sub">Später kommen dazu: die Frage, ob es eine neue Version von Vanta gibt, und der Download der beiden eigenen Extras. Wo Updates und Extras liegen werden, ist noch nicht entschieden; es wird hier stehen.</p>
+          <p class="sub">Das Spiel selbst und Mods, die du installierst, bauen eigene Verbindungen auf, etwa zu Mojang und zu den Servern, auf denen du spielst. Auch die kleinen Programme aus dem Installer von NeoForge, die Vanta beim Einrichten von NeoForge ausführt, können etwas nachladen. Darauf hat Vanta keinen Einfluss. Auch Microsoft Edge WebView2, der Teil von Windows, der Vantas Fenster zeichnet, kann von sich aus bei Microsoft nachfragen, etwa nach Updates. Vanta selbst lädt darin nur seine eigene Seite.</p>
+        </div>
+        <div class="block">
+          <h3>Diese Seite</h3>
+          <p>Diese Seite setzt keine Cookies, lädt nichts von fremden Adressen und zählt keine Besuche. Sie ist eine einzelne, statische Datei. Der Anbieter, bei dem sie liegt, verarbeitet beim Ausliefern wie jeder Webserver deine IP-Adresse.</p>
+          <p>Sie liegt bei GitHub Pages (GitHub, Inc.); GitHub speichert die IP-Adressen der Besucher aus Sicherheitsgründen.</p>
+        </div>
+      </section>
+
+      <section class="sheet" id="quellcode">
+        <h2>Quellcode</h2>
+        <p>Der Code von Vanta liegt auf GitHub unter <span class="mono">github.com/DanielDonx/vanta</span>. Das Repository ist privat; diese Seite ist das öffentliche Gesicht des Projekts.</p>
+        <p>Vanta ist von Grund auf neu geschrieben: Tauri 2 mit einem Kern in Rust und einer Oberfläche in React. Es enthält weder Code noch Grafiken aus anderen Launchern, keine Dateien des Spiels und keine Grafiken von Mojang oder Microsoft.</p>
+      </section>
+
+      <section class="sheet" id="kontakt">
+        <h2>Kontakt und Verantwortung</h2>
+        <p>Vanta wird von einer Privatperson entwickelt und betrieben: DanielDonx (GitHub). Für Vanta ist allein diese Person verantwortlich. Mojang und Microsoft sind nicht beteiligt und leisten keine Hilfe für Vanta.</p>
+        <p>Fragen, Hinweise und Beschwerden zu Vanta bitte per E-Mail an:</p>
+        <p>(Die Adresse steht hier in Kürze.)</p>
+      </section>
+
+    </div>
+  </div>
+</div>
+
+<!-- =====================================================================================
+     ENGLISH
+     ===================================================================================== -->
+<div class="l-en" id="content-en" lang="en">
+  <section class="hero">
+    <div class="wrap"><div class="hero-in">
+      <p class="chip">In development · no public download</p>
+      <h1>Vanta</h1>
+      <p class="lead">An independent launcher for Minecraft: Java Edition. Instances, mods and ready-made packs in one place, for Windows.</p>
+      <div class="notice">
+        <p class="notice-official">NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.</p>
+        <p class="notice-own">Vanta is an independent, third-party application made by one private individual.</p>
+      </div>
+    </div></div>
+  </section>
+
+  <div class="rest">
+    <div class="wrap">
+
+      <section class="sheet" id="about">
+        <h2>What Vanta is</h2>
+        <p>Vanta is a launcher: a program that sets up and starts Minecraft: Java Edition. It keeps several setups of the game apart (“instances”, each with its own version, mods and folder), installs mods, and turns ready-made mod sets into an instance with one click. Vanta is not finished, and nobody can play with it yet; how far along it is, you can read under <a href="#status">Status</a>.</p>
+        <p>The mod sets are lists: Vanta downloads the mods themselves from Modrinth only when a set is installed. Vanta ships neither mods nor a modified game.</p>
+        <p>Vanta is a hobby project by one private individual, DanielDonx. It is made for personal use and for a few friends. The design and artwork are entirely original; the code is newly written and builds on open-source components such as Tauri and React. Vanta runs on Windows 11 (64-bit) and comes in German and English.</p>
+        <div class="grid grid-4">
+          <div class="card"><h3>Free</h3><p>Vanta costs nothing. There is nothing to buy and nothing to unlock.</p></div>
+          <div class="card"><h3>No shop</h3><p>No paid features, no cosmetics, no capes.</p></div>
+          <div class="card"><h3>No advertising</h3><p>Neither in the app nor on this page.</p></div>
+          <div class="card"><h3>No telemetry</h3><p>Vanta sends nothing to its developer. It counts your playtime only for you, on your PC.</p></div>
+        </div>
+      </section>
+
+      <!-- STAND (englisch): gleichzeitig mit dem deutschen Abschnitt nachführen. -->
+      <section class="sheet" id="status">
+        <h2>Status <span class="tag">December 27, 2026</span></h2>
+        <p>Vanta is not finished. There is no public download, and nobody can play with Vanta yet: Mojang has to approve its sign-in first.</p>
+        <div class="grid grid-3">
+          <div class="card">
+            <p class="state state-done">Built and tested</p>
+            <ul>
+              <li><b>The interface:</b> every screen, in German and English, connected to the core.</li>
+              <li><b>The core:</b> It downloads the game and the matching Java runtime from Mojang, sets up Fabric, Quilt and NeoForge, installs mods and modpacks from Modrinth, and starts the game. Vanta has never started the real game so far; in the tests, a small stand-in program takes its place.</li>
+              <li><b>Sign-in with Microsoft,</b> as described <a href="#sign-in">further down</a>. It has only been tested against copies of the services on the developer's own PC. It has never been used with the real services.</li>
+              <li><b>An installer for Windows.</b> It is not offered to the public.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <p class="state state-now">Next</p>
+            <ul>
+              <li><b>The final checks:</b> Vanta gets one more full review, and what turns up gets fixed.</li>
+              <li><b>Approval by Mojang:</b> Mojang reviews every new launcher by hand. Until then, the Minecraft services refuse the sign-in, and without a sign-in Vanta does not start the game.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <p class="state state-next">Planned</p>
+            <ul>
+              <li><b>The first one-click packs.</b> Setting them up is built, but the list of packs is still empty. Two mods by the developer (Prism and SkyLyrics) will join them as optional, free extras.</li>
+              <li>Whether Vanta will also set up Forge is undecided. Today it refuses Forge.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="sheet" id="screenshots">
+        <h2>Screenshots</h2>
+        <p class="sub">This is what the interface looks like today. All pictures come from Vanta itself and show sample data: account, instances, packs and numbers are made up. Vanta generates the landscapes in code, one per instance.</p>
+        <div class="grid grid-2 shots">
+          <figure>
+            <a href="bilder/start-en.webp"><img src="bilder/start-en.webp" width="1280" height="800" loading="lazy" decoding="async" alt="Vanta's home screen: a pixelated evening landscape fills the window. On top of it the instance name “PvP Arena”, a large “Play” button and, at the bottom, a row of six instances."></a>
+            <figcaption><b>Home.</b> The selected instance fills the window; the Play button is always within reach. The instance with Forge is only an example.</figcaption>
+          </figure>
+          <figure>
+            <a href="bilder/instanz-en.webp"><img src="bilder/instanz-en.webp" width="1280" height="800" loading="lazy" decoding="async" alt="Instance page: game version, Java, memory and folder at the top. Below, two lists of mods: “Managed by the pack” and “Added by you”."></a>
+            <figcaption><b>Instance.</b> What a pack manages and what you added yourself stay separate.</figcaption>
+          </figure>
+          <figure>
+            <a href="bilder/entdecken-en.webp"><img src="bilder/entdecken-en.webp" width="1280" height="800" loading="lazy" decoding="async" alt="“Discover” page: a search field, filters for mods, modpacks, resource packs and shaders, a menu for the sort order, and mod cards. Four have an “Install” button, two say that the mod is already in the pack."></a>
+            <figcaption><b>Discover.</b> Mods, resource packs and shaders that fit the selected instance. In the app, the list comes from Modrinth. The well-known mods in the picture are only examples, and their icons and numbers are placeholders.</figcaption>
+          </figure>
+          <figure>
+            <a href="bilder/pakete-en.webp"><img src="bilder/pakete-en.webp" width="1280" height="800" loading="lazy" decoding="async" alt="“Packs” page: six ready-made mod sets such as “FPS-Boost” and “Vanilla+”, each with a button to install it; on the right, two extras made by DanielDonx."></a>
+            <figcaption><b>Packs.</b> Ready-made mod sets that create a new instance with one click. The packs in the picture are examples; the real ones are still to come.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="sheet" id="sign-in">
+        <h2>How signing in works <span class="tag">Built · waiting for Mojang's approval</span></h2>
+        <p>To play, you need your Microsoft account. Signing in runs entirely through Microsoft, in your own browser:</p>
+        <ol class="steps">
+          <li>You click “Sign in with Microsoft” in Vanta. Vanta opens Microsoft's sign-in page <b>in your regular browser</b>, not in a window of its own.</li>
+          <li>You sign in at Microsoft. <b>You type your password only there; Vanta never sees it.</b></li>
+          <li>Microsoft asks whether Vanta may sign you in to Xbox Live. Only after you agree does Microsoft send back a one-time code, to an address on your own PC, not to a server of Vanta. Vanta listens there only while the sign-in is running, for ten minutes at most. It exchanges the code for sign-in tokens directly with Microsoft.</li>
+          <li>With that token, Vanta signs you in to Xbox Live and then to the Minecraft services.</li>
+          <li>Vanta asks the Minecraft services <b>whether you may play Minecraft: Java Edition,</b> because you bought it or through Game Pass, and reads the player name and the UUID from your profile.</li>
+          <li>Vanta keeps two tokens in the <b>Windows Credential Manager</b>, the protected store of Windows: one for the Minecraft services and one that renews the sign-in. Vanta never writes them to a file. If the first one is about to expire, Vanta gets a new one before the game starts. When you sign out, it deletes both.</li>
+        </ol>
+
+        <figure class="shot-wide">
+          <img src="bilder/anmelden-en.webp" width="1280" height="800" loading="lazy" decoding="async" alt="First start of Vanta: “Welcome to Vanta”, below it a large “Sign in with Microsoft” button, next to it “Create first instance”, and the sentence “You need your Microsoft account to play.”">
+          <figcaption>The first start. The button opens Microsoft's sign-in page in the browser.</figcaption>
+        </figure>
+
+        <div class="block">
+          <h3>Only owners of the game can play</h3>
+          <p>Vanta starts the game only for accounts that own Minecraft: Java Edition or may play it through Game Pass. Vanta asks the Minecraft services about this before every single start; without their answer nothing starts, so not without internet access either. There are no offline accounts, no “cracked” accounts, no demo mode and no test mode that skips this check. The game itself is available from Mojang at <a href="https://www.minecraft.net/" rel="noopener noreferrer">minecraft.net</a>.</p>
+        </div>
+
+        <div class="block">
+          <h3>What Vanta never does</h3>
+          <ul class="plain">
+            <li>Vanta offers <b>no offline or cracked accounts</b> and no third-party authentication services.</li>
+            <li>Vanta uses <b>only its own application ID</b> with Microsoft, never that of another launcher.</li>
+            <li>Vanta <b>ships no game files</b> and distributes no modified versions of the game. The game is downloaded directly from Mojang's servers during setup.</li>
+            <li>Vanta contains <b>no logos, artwork, fonts or sounds</b> of Mojang or Microsoft.</li>
+            <li>Vanta sells nothing: no capes, no cosmetics, no in-game advantages.</li>
+          </ul>
+        </div>
+
+        <p class="tech">For those who want the details: OAuth 2.0 authorization code flow with PKCE through the system browser (Microsoft identity platform, <span class="mono">/consumers</span> endpoint, scope <span class="mono">XboxLive.signin offline_access</span>), as a public client without a client secret and with its own application ID; the way back is <span class="mono">http://localhost</span> with a free port. Then Xbox Live, XSTS and <span class="mono">api.minecraftservices.com</span> (login, ownership check, profile).</p>
+      </section>
+
+      <section class="sheet" id="data">
+        <h2>What happens to your data</h2>
+        <p>In short: Vanta collects nothing. What Vanta stores is kept on your PC; the only things that leave it are what the services listed below need for their job. Vanta has no server of its own, no user accounts of its own and no analytics.</p>
+        <ul class="plain">
+          <li><b>Your password</b> is typed only on Microsoft's page. Vanta never gets to see it.</li>
+          <li><b>The sign-in tokens</b> are sent only to the Microsoft, Xbox and Minecraft services they are meant for. When the game starts, Vanta hands it its session token, as every launcher does; without it the game could not sign you in to servers.</li>
+          <li><b>Logs</b> stay on your PC. In the log that Vanta shows you and lets you copy, tokens, session IDs and your Windows user name are already removed. While a game is running, its output is still in the instance folder uncleaned; once it has ended, Vanta rewrites it cleaned. Vanta does not change what the game itself writes to its <span class="mono">logs</span> and <span class="mono">crash-reports</span> folders. Old versions of the game write their session token to their output and to their log: look through those files before you pass anything on.</li>
+          <li><b>Nothing is sent to the developer.</b></li>
+        </ul>
+        <div class="block">
+          <h3>What is stored on your PC</h3>
+          <dl class="where">
+            <div><dt class="mono">%APPDATA%\Vanta</dt><dd>Almost everything: one folder per instance with mods, worlds and screenshots, plus the shared game files with Java, a cache, Vanta's last ten logs and a history. About your account, it holds the player name, UUID, Xbox ID, whether you own the game and when you signed in, but no token. If the path to this folder contains characters that Java cannot read, Vanta uses <span class="mono">%ProgramData%\Vanta-…</span> instead.</dd></div>
+            <div><dt class="mono">%LOCALAPPDATA%\io.github.danieldonx.vanta</dt><dd>The storage of the window, including the settings of the interface.</dd></div>
+            <div><dt>Windows Credential Manager</dt><dd>The two tokens, in entries that start with <span class="mono">Vanta/account/</span>.</dd></div>
+          </dl>
+          <p><b>When you sign out,</b> Vanta deletes the tokens and what it holds about your account. Instances, game files and logs stay; the logs of the game may contain your player name. The permission you gave Vanta at Microsoft can be withdrawn in your Microsoft account.</p>
+          <p><b>When you delete an instance,</b> its whole folder is gone, including the worlds and screenshots in it, without passing through the Recycle Bin. Shared game files stay, because other instances may need them.</p>
+        </div>
+        <div class="block">
+          <h3>Who Vanta talks to</h3>
+          <p class="sub">Vanta connects only to the services it needs for its job. Each of them sees your IP address, as with any connection on the internet, and that it is Vanta asking. If a service is added, it will be listed here before it is in the app.</p>
+          <div class="grid grid-2">
+            <div class="card"><h3>Microsoft and Xbox Live</h3><p>To sign you in with your Microsoft account. If the sign-in has expired when Vanta opens, Vanta renews it once on its own.</p></div>
+            <div class="card"><h3>Mojang</h3><p>For the ownership check and your profile before every start of the game, and for the game files and the matching Java runtime. When it opens, Vanta gets the lists of game versions and Java runtimes.</p></div>
+            <div class="card"><h3>Modrinth</h3><p>To search for mods, download them and find updates. This sends your search terms, your filters and sort order, how far down the list you are, the game version and mod loader you search for, the IDs of the projects whose names, pictures or versions Vanta asks for, and the checksums of the files in your folders for mods, resource packs and shaders; Modrinth uses them to tell which files they are. Vanta looks for updates on its own: shortly after it opens, then every six hours at most for each instance, and once right away when you have put a mod into the folder yourself. Vanta identifies itself there by name, version and a contact detail of the project, as Modrinth requires. It does not mention your account.</p><p>Vanta also loads the pictures of the projects from there (<span class="mono">cdn.modrinth.com</span>), in the search and next to what you have installed. They stay in the cache on your PC; once there are more than 64 MB, Vanta deletes the oldest.</p></div>
+            <div class="card"><h3>The mod loaders</h3><p>Fabric, Quilt and NeoForge: for the files of the loader you choose, from the servers of that project. If a loader names a file on Forge's servers, Vanta may get it there.</p></div>
+            <div class="card"><h3>GitHub and GitLab</h3><p>Only for modpacks: some name single files that are not hosted by Modrinth but there. Vanta then downloads them from there.</p></div>
+            <div class="card"><h3>The servers in your server lists</h3><p>To show whether a game server is up and how many people play on it. Vanta only asks the servers in the server lists of your instances, whether you added them or a modpack brought them: when it shows servers (on the home page and in the search), and each one at most once a minute. The server learns your IP address and the name it was asked by, and nothing else about you.</p></div>
+          </div>
+          <details class="hosts">
+            <summary>Every address in detail</summary>
+            <p>Vanta asks no other addresses on its own, except the servers in your server lists. An automated test compares this list with the code.</p>
+            <dl>
+              <dt>Microsoft and Xbox Live</dt>
+              <dd><code>login.microsoftonline.com</code> <code>user.auth.xboxlive.com</code> <code>xsts.auth.xboxlive.com</code></dd>
+              <dt>Mojang</dt>
+              <dd><code>api.minecraftservices.com</code> <code>piston-meta.mojang.com</code> <code>piston-data.mojang.com</code> <code>launchermeta.mojang.com</code> <code>launcher.mojang.com</code> <code>libraries.minecraft.net</code> <code>resources.download.minecraft.net</code></dd>
+              <dt>Modrinth</dt>
+              <dd><code>api.modrinth.com</code> <code>cdn.modrinth.com</code></dd>
+              <dt>Fabric, Quilt, NeoForge and Forge</dt>
+              <dd><code>meta.fabricmc.net</code> <code>maven.fabricmc.net</code> <code>meta.quiltmc.org</code> <code>maven.quiltmc.org</code> <code>maven.neoforged.net</code> <code>maven.minecraftforge.net</code> <code>files.minecraftforge.net</code></dd>
+              <dt>Files from modpacks</dt>
+              <dd><code>github.com</code> <code>raw.githubusercontent.com</code> <code>gitlab.com</code></dd>
+            </dl>
+            <p>One of these services may send Vanta on to another address when it downloads something, as GitHub does with downloads. Vanta follows five times at most and only over encrypted connections (HTTPS). During sign-in it never follows.</p>
+          </details>
+          <p class="after sub">Later additions: a check whether a new version of Vanta exists, and the download of the two extras by the developer. Where updates and extras will be hosted has not been decided yet; it will be stated here.</p>
+          <p class="sub">The game itself and the mods you install make connections of their own, for example to Mojang and to the servers you play on. The small programs from the NeoForge installer, which Vanta runs when it sets up NeoForge, may also download something. Vanta has no control over those connections. Microsoft Edge WebView2, the part of Windows that draws Vanta's window, may also contact Microsoft on its own, for example about updates. Vanta itself loads only its own page in it.</p>
+        </div>
+        <div class="block">
+          <h3>This page</h3>
+          <p>This page sets no cookies, loads nothing from other addresses and does not count visits. It is a single static file. The provider that hosts it processes your IP address when delivering the page, as every web server does.</p>
+          <p>It is hosted on GitHub Pages (GitHub, Inc.); GitHub stores the IP addresses of visitors for security purposes.</p>
+        </div>
+      </section>
+
+      <section class="sheet" id="source">
+        <h2>Source code</h2>
+        <p>Vanta's code lives on GitHub at <span class="mono">github.com/DanielDonx/vanta</span>. The repository is private; this page is the public face of the project.</p>
+        <p>Vanta is written from scratch: Tauri 2 with a core in Rust and an interface in React. It contains no code or artwork from other launchers, no files of the game and no artwork by Mojang or Microsoft.</p>
+      </section>
+
+      <section class="sheet" id="contact">
+        <h2>Contact and responsibility</h2>
+        <p>Vanta is developed and run by one private individual: DanielDonx (GitHub). That person alone is responsible for Vanta. Mojang and Microsoft are not involved and do not provide support for Vanta.</p>
+        <p>Please send questions, reports and complaints about Vanta by e-mail to:</p>
+        <p>(The address will be added here shortly.)</p>
+      </section>
+
+    </div>
+  </div>
+</div>
+</main>
+
+<footer class="foot wrap">
+  <div class="notice">
+    <p class="notice-official" lang="en">NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.</p>
+  </div>
+  <div class="l-de" lang="de">
+    <p>Alle Rechte am Namen, an der Marke und an den Inhalten von Minecraft liegen bei Mojang und Microsoft. Microsoft, Xbox, Windows, Edge, Modrinth, Fabric, NeoForge, Forge, Quilt, GitHub und GitLab sind Namen und Marken ihrer jeweiligen Inhaber und werden hier nur beschreibend genannt. Vanta ist mit keinem von ihnen verbunden.</p>
+    <p>Schriften: Sora, Inter und Geist Mono unter der SIL Open Font License 1.1 (<a href="fonts/LICENSE-sora.txt">Sora</a>, <a href="fonts/LICENSE-inter.txt">Inter</a>, <a href="fonts/LICENSE-geist-mono.txt">Geist Mono</a>). Alle Bilder und Grafiken dieser Seite sind eigene Arbeiten.</p>
+    <p>Stand dieser Seite: 27. Dezember 2026.</p>
+  </div>
+  <div class="l-en" lang="en">
+    <p>All rights in the Minecraft name, brand and assets belong to Mojang and Microsoft. Microsoft, Xbox, Windows, Edge, Modrinth, Fabric, NeoForge, Forge, Quilt, GitHub and GitLab are names and trademarks of their respective owners and are mentioned here only to describe what Vanta does. Vanta is not affiliated with any of them.</p>
+    <p>Fonts: Sora, Inter and Geist Mono under the SIL Open Font License 1.1 (<a href="fonts/LICENSE-sora.txt">Sora</a>, <a href="fonts/LICENSE-inter.txt">Inter</a>, <a href="fonts/LICENSE-geist-mono.txt">Geist Mono</a>). All pictures and artwork on this page are original work.</p>
+    <p>This page was last updated on December 27, 2026.</p>
+  </div>
+</footer>
+</body>
+</html>
