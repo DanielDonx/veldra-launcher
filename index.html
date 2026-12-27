@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Vanta – ein unabhängiger Launcher für Minecraft: Java Edition</title>
-<meta name="description" content="Vanta ist ein unabhängiger, kostenloser Launcher für Minecraft: Java Edition (Windows). Kein offizielles Minecraft-Produkt. / Vanta is an independent, free launcher for Minecraft: Java Edition (Windows). Not an official Minecraft product.">
+<title>Veldra – ein unabhängiger Launcher für Minecraft: Java Edition</title>
+<meta name="description" content="Veldra ist ein unabhängiger, kostenloser Launcher für Minecraft: Java Edition (Windows). Kein offizielles Minecraft-Produkt. / Veldra is an independent, free launcher for Minecraft: Java Edition (Windows). Not an official Minecraft product.">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#140711">
 <!-- Diese Seite lädt nichts von fremden Adressen. Die Regel unten erzwingt das im Browser. -->
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; font-src 'self'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-1 -1 8 8' shape-rendering='crispEdges'%3E%3Crect x='-1' y='-1' width='8' height='8' fill='%23140711'/%3E%3Cpath fill='%23f2f5fa' d='M0 0h1v2H0zM5 0h1v2H5zM1 2h1v2H1zM4 2h1v2H4zM2 4h2v2H2z'/%3E%3C/svg%3E">
 <!--
-  Vanta – öffentliche Seite. Eine einzige Datei, kein Build-Schritt.
+  Veldra – öffentliche Seite. Eine einzige Datei, kein Build-Schritt.
   Aufbau: Jeder Inhalt steht zweimal im Dokument, einmal in einem Block mit der Klasse „l-de“ (Deutsch) und
   einmal in „l-en“ (Englisch). Zwei unsichtbare Auswahlknöpfe ganz oben im <body> blenden per CSS eine der
   beiden Sprachen aus; das geht ohne JavaScript. Das kleine Skript wählt nur die Startsprache
@@ -177,8 +177,8 @@ a:hover{text-decoration-color:var(--accent)}
 (function () {
   var de = document.getElementById('lang-de'), en = document.getElementById('lang-en');
   var titles = {
-    de: 'Vanta – ein unabhängiger Launcher für Minecraft: Java Edition',
-    en: 'Vanta – an independent launcher for Minecraft: Java Edition'
+    de: 'Veldra – ein unabhängiger Launcher für Minecraft: Java Edition',
+    en: 'Veldra – an independent launcher for Minecraft: Java Edition'
   };
   function apply(lang) {
     (lang === 'en' ? en : de).checked = true;
@@ -245,11 +245,11 @@ a:hover{text-decoration-color:var(--accent)}
 <header class="top wrap">
   <a class="brand" href="#">
     <svg viewBox="0 0 6 6" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><path d="M0 0h1v2H0zM5 0h1v2H5zM1 2h1v2H1zM4 2h1v2H4zM2 4h2v2H2z"/></svg>
-    Vanta
+    Veldra
   </a>
   <nav class="nav l-de" aria-label="Abschnitte">
     <div class="pill">
-      <a href="#ueber">Über Vanta</a>
+      <a href="#ueber">Über Veldra</a>
       <a href="#stand">Stand</a>
       <a href="#bilder">Bilder</a>
       <a href="#anmeldung">Anmeldung</a>
@@ -283,11 +283,11 @@ a:hover{text-decoration-color:var(--accent)}
   <section class="hero">
     <div class="wrap"><div class="hero-in">
       <p class="chip">In Entwicklung · kein öffentlicher Download</p>
-      <h1>Vanta</h1>
+      <h1>Veldra</h1>
       <p class="lead">Ein unabhängiger Launcher für Minecraft: Java Edition. Instanzen, Mods und fertige Pakete an einem Ort, für Windows.</p>
       <div class="notice">
         <p class="notice-official" lang="en">NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.</p>
-        <p class="notice-own">Vanta ist kein offizielles Minecraft-Produkt. Es ist von Mojang und Microsoft weder genehmigt noch mit ihnen verbunden.</p>
+        <p class="notice-own">Veldra ist kein offizielles Minecraft-Produkt. Es ist von Mojang und Microsoft weder genehmigt noch mit ihnen verbunden.</p>
       </div>
     </div></div>
   </section>
@@ -296,44 +296,44 @@ a:hover{text-decoration-color:var(--accent)}
     <div class="wrap">
 
       <section class="sheet" id="ueber">
-        <h2>Was Vanta ist</h2>
-        <p>Vanta ist ein Launcher: ein Programm, das Minecraft: Java Edition einrichtet und startet. Es hält mehrere Einrichtungen des Spiels getrennt („Instanzen“, jede mit eigener Version, eigenen Mods und eigenem Ordner), installiert Mods und legt aus fertigen Mod-Zusammenstellungen mit einem Klick eine Instanz an. Fertig ist Vanta noch nicht, und spielen kann damit noch niemand; wie weit es ist, steht unter <a href="#stand">Stand</a>.</p>
-        <p>Die Zusammenstellungen sind Listen: Die Mods selbst lädt Vanta erst beim Einrichten von Modrinth. Vanta liefert weder Mods noch ein verändertes Spiel mit.</p>
-        <p>Vanta ist das Hobbyprojekt einer Privatperson, DanielDonx. Gedacht ist es für den eigenen Gebrauch und für ein paar Freunde. Gestaltung und Grafiken sind vollständig selbst gemacht, der Code ist neu geschrieben und baut auf offenen Bausteinen wie Tauri und React auf. Vanta läuft unter Windows 11 (64 Bit), auf Deutsch und Englisch.</p>
+        <h2>Was Veldra ist</h2>
+        <p>Veldra ist ein Launcher: ein Programm, das Minecraft: Java Edition einrichtet und startet. Es hält mehrere Einrichtungen des Spiels getrennt („Instanzen“, jede mit eigener Version, eigenen Mods und eigenem Ordner), installiert Mods und legt aus fertigen Mod-Zusammenstellungen mit einem Klick eine Instanz an. Fertig ist Veldra noch nicht, und spielen kann damit noch niemand; wie weit es ist, steht unter <a href="#stand">Stand</a>.</p>
+        <p>Die Zusammenstellungen sind Listen: Die Mods selbst lädt Veldra erst beim Einrichten von Modrinth. Veldra liefert weder Mods noch ein verändertes Spiel mit.</p>
+        <p>Veldra ist das Hobbyprojekt einer Privatperson, DanielDonx. Gedacht ist es für den eigenen Gebrauch und für ein paar Freunde. Gestaltung und Grafiken sind vollständig selbst gemacht, der Code ist neu geschrieben und baut auf offenen Bausteinen wie Tauri und React auf. Veldra läuft unter Windows 11 (64 Bit), auf Deutsch und Englisch.</p>
         <div class="grid grid-4">
-          <div class="card"><h3>Kostenlos</h3><p>Vanta kostet nichts. Es gibt nichts zu kaufen und nichts freizuschalten.</p></div>
+          <div class="card"><h3>Kostenlos</h3><p>Veldra kostet nichts, und es gibt nichts zu kaufen.</p></div>
           <div class="card"><h3>Kein Shop</h3><p>Keine Bezahlfunktionen, keine Kosmetik, keine Umhänge (Capes).</p></div>
           <div class="card"><h3>Keine Werbung</h3><p>Weder in der App noch auf dieser Seite.</p></div>
-          <div class="card"><h3>Keine Telemetrie</h3><p>Vanta sendet nichts an den Entwickler. Deine Spielzeit zählt es nur für dich, auf deinem PC.</p></div>
+          <div class="card"><h3>Keine Telemetrie</h3><p>Veldra sendet nichts an den Entwickler. Deine Spielzeit zählt es nur für dich, auf deinem PC.</p></div>
         </div>
       </section>
 
       <!-- STAND: Diesen Abschnitt und das Datum nachführen, sobald sich an der App etwas ändert. -->
       <section class="sheet" id="stand">
         <h2>Stand <span class="tag">27. Dezember 2026</span></h2>
-        <p>Vanta ist noch nicht fertig. Einen öffentlichen Download gibt es nicht, und spielen kann mit Vanta noch niemand: Mojang muss die Anmeldung erst freischalten.</p>
+        <p>Veldra ist noch nicht fertig. Einen öffentlichen Download gibt es nicht, und spielen kann mit Veldra noch niemand: Mojang muss die Anmeldung erst freischalten.</p>
         <div class="grid grid-3">
           <div class="card">
             <p class="state state-done">Gebaut und getestet</p>
             <ul>
               <li><b>Die Oberfläche:</b> alle Seiten, auf Deutsch und Englisch, verbunden mit dem Kern.</li>
-              <li><b>Der Kern:</b> Er lädt das Spiel und das passende Java von Mojang, richtet Fabric, Quilt und NeoForge ein, installiert Mods und Modpacks von Modrinth und startet das Spiel. Das echte Spiel hat Vanta noch nie gestartet; in den Tests steht ein kleines Ersatzprogramm an seiner Stelle.</li>
-              <li><b>Die Anmeldung mit Microsoft,</b> so wie sie <a href="#anmeldung">weiter unten</a> beschrieben ist. Getestet ist sie nur an Nachbauten der Dienste auf dem PC des Entwicklers. An den echten Diensten wurde sie noch nie benutzt.</li>
+              <li><b>Der Kern:</b> Er lädt das Spiel und das passende Java von Mojang, richtet Fabric, Quilt und NeoForge ein, installiert Mods und Modpacks von Modrinth und startet das Spiel. Das echte Spiel hat Veldra noch nie gestartet; in den Tests steht ein kleines Ersatzprogramm an seiner Stelle.</li>
+              <li><b>Die Anmeldung mit Microsoft,</b> so wie sie <a href="#anmeldung">weiter unten</a> beschrieben ist. An den echten Diensten kommt sie bis zu den Minecraft-Diensten; die lehnen sie ab, solange Mojang Veldra nicht freigeschaltet hat.</li>
               <li><b>Ein Installer für Windows.</b> Öffentlich angeboten wird er nicht.</li>
             </ul>
           </div>
           <div class="card">
             <p class="state state-now">Als Nächstes</p>
             <ul>
-              <li><b>Die letzten Prüfungen:</b> Vanta wird noch einmal ganz durchgesehen und nachgebessert.</li>
-              <li><b>Die Freigabe durch Mojang:</b> Mojang prüft jeden neuen Launcher von Hand. Bis dahin lehnen die Minecraft-Dienste die Anmeldung ab, und ohne Anmeldung startet Vanta kein Spiel.</li>
+              <li><b>Die letzten Prüfungen:</b> Veldra wird noch einmal ganz durchgesehen und nachgebessert.</li>
+              <li><b>Die Freigabe durch Mojang:</b> Mojang prüft jeden neuen Launcher von Hand. Bis dahin lehnen die Minecraft-Dienste die Anmeldung ab, und ohne Anmeldung startet Veldra kein Spiel.</li>
             </ul>
           </div>
           <div class="card">
             <p class="state state-next">Geplant</p>
             <ul>
-              <li><b>Die ersten Ein-Klick-Pakete.</b> Das Einrichten ist gebaut, die Liste der Pakete ist noch leer. Dazu kommen zwei eigene Mods des Entwicklers (Prism und SkyLyrics) als freiwillige, kostenlose Extras.</li>
-              <li>Ob Vanta auch Forge einrichtet, ist offen. Heute lehnt es Forge ab.</li>
+              <li><b>Die ersten Ein-Klick-Pakete.</b> Das Einrichten ist gebaut, die Liste der Pakete ist noch leer.</li>
+              <li>Ob Veldra auch Forge einrichtet, ist offen. Heute lehnt es Forge ab.</li>
             </ul>
           </div>
         </div>
@@ -341,10 +341,10 @@ a:hover{text-decoration-color:var(--accent)}
 
       <section class="sheet" id="bilder">
         <h2>Bilder</h2>
-        <p class="sub">So sieht die Oberfläche heute aus. Alle Bilder stammen aus Vanta selbst und zeigen Beispieldaten: Konto, Instanzen, Pakete und Zahlen sind erfunden. Die Landschaften erzeugt Vanta im Code, eine je Instanz.</p>
+        <p class="sub">So sieht die Oberfläche heute aus. Alle Bilder stammen aus Veldra selbst und zeigen Beispieldaten: Konto, Instanzen, Pakete und Zahlen sind erfunden. Die Landschaften erzeugt Veldra im Code, eine je Instanz.</p>
         <div class="grid grid-2 shots">
           <figure>
-            <a href="bilder/start-de.webp"><img src="bilder/start-de.webp" width="1280" height="800" loading="lazy" decoding="async" alt="Startseite von Vanta: eine gepixelte Abendlandschaft füllt das Fenster. Darüber der Name der Instanz „PvP Arena“, ein großer Knopf „Spielen“ und unten eine Leiste mit sechs Instanzen."></a>
+            <a href="bilder/start-de.webp"><img src="bilder/start-de.webp" width="1280" height="800" loading="lazy" decoding="async" alt="Startseite von Veldra: eine gepixelte Abendlandschaft füllt das Fenster. Darüber der Name der Instanz „PvP Arena“, ein großer Knopf „Spielen“ und unten eine Leiste mit sechs Instanzen."></a>
             <figcaption><b>Start.</b> Die gewählte Instanz füllt das Fenster, der Spielen-Knopf ist immer erreichbar. Die Instanz mit Forge ist nur ein Beispiel.</figcaption>
           </figure>
           <figure>
@@ -356,7 +356,7 @@ a:hover{text-decoration-color:var(--accent)}
             <figcaption><b>Entdecken.</b> Mods, Ressourcenpakete und Shader, passend zur gewählten Instanz. In der App kommt die Liste von Modrinth. Die bekannten Mods im Bild sind nur Beispiele, ihre Symbole und Zahlen Platzhalter.</figcaption>
           </figure>
           <figure>
-            <a href="bilder/pakete-de.webp"><img src="bilder/pakete-de.webp" width="1280" height="800" loading="lazy" decoding="async" alt="Seite „Pakete“: sechs fertige Mod-Sets wie „FPS-Boost“ und „Vanilla+“, jedes mit einem Knopf zum Installieren; rechts zwei eigene Extras von DanielDonx."></a>
+            <a href="bilder/pakete-de.webp"><img src="bilder/pakete-de.webp" width="1280" height="800" loading="lazy" decoding="async" alt="Seite „Pakete“: sechs fertige Mod-Sets wie „FPS-Boost“ und „Vanilla+“, jedes mit einem Knopf zum Installieren; rechts ein noch leerer Platz für eigene Mods des Entwicklers."></a>
             <figcaption><b>Pakete.</b> Fertige Mod-Sets, die mit einem Klick eine neue Instanz anlegen. Die Pakete im Bild sind Beispiele; die echten entstehen noch.</figcaption>
           </figure>
         </div>
@@ -366,32 +366,32 @@ a:hover{text-decoration-color:var(--accent)}
         <h2>So läuft die Anmeldung ab <span class="tag">Gebaut · wartet auf Mojangs Freigabe</span></h2>
         <p>Zum Spielen brauchst du dein Microsoft-Konto. Die Anmeldung läuft vollständig über Microsoft, in deinem eigenen Browser:</p>
         <ol class="steps">
-          <li>Du klickst in Vanta auf „Mit Microsoft anmelden“. Vanta öffnet die Anmeldeseite von Microsoft <b>in deinem normalen Browser</b>, nicht in einem eigenen Fenster.</li>
-          <li>Du meldest dich bei Microsoft an. <b>Dein Passwort gibst du nur dort ein; Vanta sieht es nie.</b></li>
-          <li>Microsoft fragt dich, ob Vanta dich bei Xbox Live anmelden darf. Erst nach deinem Ja schickt Microsoft einen einmaligen Code zurück, und zwar an eine Adresse auf deinem eigenen PC, nicht an einen Server von Vanta. Dort hört Vanta nur zu, solange die Anmeldung läuft, höchstens zehn Minuten. Den Code tauscht es direkt bei Microsoft gegen Anmeldeschlüssel (Token).</li>
-          <li>Mit diesem Token meldet Vanta dich bei Xbox Live und danach bei den Minecraft-Diensten an.</li>
-          <li>Vanta fragt die Minecraft-Dienste, <b>ob du Minecraft: Java Edition spielen darfst,</b> weil du es gekauft hast oder über den Game Pass, und liest aus deinem Profil den Spielernamen und die UUID.</li>
-          <li>Zwei Token legt Vanta in der <b>Windows-Anmelde&shy;informations&shy;verwaltung</b> ab, dem geschützten Speicher von Windows: eines für die Minecraft-Dienste und eines, mit dem es die Anmeldung erneuert. In eine Datei schreibt Vanta sie nie. Läuft das erste bald ab, holt Vanta vor dem Spielstart ein neues. Beim Abmelden löscht es beide.</li>
+          <li>Du klickst in Veldra auf „Mit Microsoft anmelden“. Veldra öffnet die Anmeldeseite von Microsoft <b>in deinem normalen Browser</b>, nicht in einem eigenen Fenster.</li>
+          <li>Du meldest dich bei Microsoft an. <b>Dein Passwort gibst du nur dort ein; Veldra sieht es nie.</b></li>
+          <li>Microsoft fragt dich, ob Veldra dich bei Xbox Live anmelden darf. Erst nach deinem Ja schickt Microsoft einen einmaligen Code zurück, und zwar an eine Adresse auf deinem eigenen PC, nicht an einen Server von Veldra. Dort hört Veldra nur zu, solange die Anmeldung läuft, höchstens zehn Minuten. Den Code tauscht es direkt bei Microsoft gegen Anmeldeschlüssel (Token).</li>
+          <li>Mit diesem Token meldet Veldra dich bei Xbox Live und danach bei den Minecraft-Diensten an.</li>
+          <li>Veldra fragt die Minecraft-Dienste, <b>ob du Minecraft: Java Edition spielen darfst,</b> weil du es gekauft hast oder über den Game Pass, und liest aus deinem Profil den Spielernamen und die UUID.</li>
+          <li>Zwei Token legt Veldra in der <b>Windows-Anmelde&shy;informations&shy;verwaltung</b> ab, dem geschützten Speicher von Windows: eines für die Minecraft-Dienste und eines, mit dem es die Anmeldung erneuert. In eine Datei schreibt Veldra sie nie. Läuft das erste bald ab, holt Veldra vor dem Spielstart ein neues. Beim Abmelden löscht es beide.</li>
         </ol>
 
         <figure class="shot-wide">
-          <img src="bilder/anmelden-de.webp" width="1280" height="800" loading="lazy" decoding="async" alt="Erster Start von Vanta: „Willkommen bei Vanta“, darunter ein großer Knopf „Mit Microsoft anmelden“, daneben „Erste Instanz anlegen“ und der Satz „Zum Spielen brauchst du dein Microsoft-Konto.“">
+          <img src="bilder/anmelden-de.webp" width="1280" height="800" loading="lazy" decoding="async" alt="Erster Start von Veldra: „Willkommen bei Veldra“, darunter ein großer Knopf „Mit Microsoft anmelden“, daneben „Erste Instanz anlegen“ und der Satz „Zum Spielen brauchst du dein Microsoft-Konto.“">
           <figcaption>Der erste Start. Der Knopf öffnet die Anmeldeseite von Microsoft im Browser.</figcaption>
         </figure>
 
         <div class="block">
           <h3>Nur wer das Spiel besitzt, kann spielen</h3>
-          <p>Vanta startet das Spiel nur für Konten, die Minecraft: Java Edition besitzen oder über den Game Pass spielen dürfen. Das fragt Vanta die Minecraft-Dienste vor jedem einzelnen Start; ohne ihre Antwort startet nichts, also auch nicht ohne Internet. Es gibt keine Offline-Konten, keine „gecrackten“ Konten, keinen Demo-Modus und keinen Testmodus, der diese Prüfung umgeht. Das Spiel selbst gibt es bei Mojang auf <a href="https://www.minecraft.net/" rel="noopener noreferrer">minecraft.net</a>.</p>
+          <p>Veldra startet das Spiel nur für Konten, die Minecraft: Java Edition besitzen oder über den Game Pass spielen dürfen. Das fragt Veldra die Minecraft-Dienste vor jedem einzelnen Start; ohne ihre Antwort startet nichts, also auch nicht ohne Internet. Es gibt keine Offline-Konten, keine „gecrackten“ Konten, keinen Demo-Modus und keinen Testmodus, der diese Prüfung umgeht. Das Spiel selbst gibt es bei Mojang auf <a href="https://www.minecraft.net/" rel="noopener noreferrer">minecraft.net</a>.</p>
         </div>
 
         <div class="block">
-          <h3>Was Vanta nie tut</h3>
+          <h3>Was Veldra nie tut</h3>
           <ul class="plain">
-            <li>Vanta bietet <b>keine Offline- oder Cracked-Konten</b> und keine fremden Anmeldedienste an.</li>
-            <li>Vanta benutzt <b>nur seine eigene Anwendungskennung</b> bei Microsoft, nie die eines anderen Launchers.</li>
-            <li>Vanta <b>liefert keine Spieldateien mit</b> und verteilt keine veränderten Spielversionen. Das Spiel wird beim Einrichten direkt von Mojangs Servern geladen.</li>
-            <li>In Vanta stecken <b>keine Logos, Grafiken, Schriften oder Sounds</b> von Mojang oder Microsoft.</li>
-            <li>Vanta verkauft nichts: keine Umhänge, keine Kosmetik, keine Vorteile im Spiel.</li>
+            <li>Veldra bietet <b>keine Offline- oder Cracked-Konten</b> und keine fremden Anmeldedienste an.</li>
+            <li>Veldra benutzt <b>nur seine eigene Anwendungskennung</b> bei Microsoft, nie die eines anderen Launchers.</li>
+            <li>Veldra <b>liefert keine Spieldateien mit</b> und verteilt keine veränderten Spielversionen. Das Spiel wird beim Einrichten direkt von Mojangs Servern geladen.</li>
+            <li>In Veldra stecken <b>keine Logos, Grafiken, Schriften oder Sounds</b> von Mojang oder Microsoft.</li>
+            <li>Veldra verkauft nichts: keine Umhänge, keine Kosmetik, keine Vorteile im Spiel.</li>
           </ul>
         </div>
 
@@ -400,37 +400,37 @@ a:hover{text-decoration-color:var(--accent)}
 
       <section class="sheet" id="daten">
         <h2>Was mit deinen Daten passiert</h2>
-        <p>Kurz gesagt: Vanta sammelt nichts. Was Vanta speichert, liegt auf deinem PC; nach außen geht nur, was die unten genannten Dienste für ihre Aufgabe brauchen. Vanta hat keinen eigenen Server, keine eigenen Benutzerkonten und keine Auswertung.</p>
+        <p>Kurz gesagt: Veldra sammelt nichts. Was Veldra speichert, liegt auf deinem PC; nach außen geht nur, was die unten genannten Dienste für ihre Aufgabe brauchen. Veldra hat keinen eigenen Server, keine eigenen Benutzerkonten und keine Auswertung.</p>
         <ul class="plain">
-          <li><b>Dein Passwort</b> gibst du nur auf der Seite von Microsoft ein. Vanta bekommt es nie zu sehen.</li>
-          <li><b>Die Anmelde-Token</b> schickt Vanta nur an die Dienste von Microsoft, Xbox und Minecraft, für die sie gedacht sind. Beim Start bekommt das Spiel sein Sitzungs-Token von Vanta, wie bei jedem Launcher; ohne das könnte es dich nicht bei Servern anmelden.</li>
-          <li><b>Logs</b> bleiben auf deinem PC. Aus dem Log, das Vanta dir zeigt und kopieren lässt, sind Token, Sitzungskennungen und dein Windows-Benutzername schon entfernt. Solange ein Spiel läuft, liegt seine Ausgabe noch unbereinigt in der Instanz; ist es zu Ende, schreibt Vanta sie bereinigt neu. Was das Spiel selbst in seine Ordner <span class="mono">logs</span> und <span class="mono">crash-reports</span> schreibt, ändert Vanta nicht. Alte Spielversionen schreiben ihr Sitzungs-Token in ihre Ausgabe und in ihr Log: Sieh nach, bevor du etwas weitergibst.</li>
+          <li><b>Dein Passwort</b> gibst du nur auf der Seite von Microsoft ein. Veldra bekommt es nie zu sehen.</li>
+          <li><b>Die Anmelde-Token</b> schickt Veldra nur an die Dienste von Microsoft, Xbox und Minecraft, für die sie gedacht sind. Beim Start bekommt das Spiel sein Sitzungs-Token von Veldra, wie bei jedem Launcher; ohne das könnte es dich nicht bei Servern anmelden.</li>
+          <li><b>Logs</b> bleiben auf deinem PC. Aus dem Log, das Veldra dir zeigt und kopieren lässt, sind Token, Sitzungskennungen und dein Windows-Benutzername schon entfernt. Solange ein Spiel läuft, liegt seine Ausgabe noch unbereinigt in der Instanz; ist es zu Ende, schreibt Veldra sie bereinigt neu. Was das Spiel selbst in seine Ordner <span class="mono">logs</span> und <span class="mono">crash-reports</span> schreibt, ändert Veldra nicht. Alte Spielversionen schreiben ihr Sitzungs-Token in ihre Ausgabe und in ihr Log: Sieh nach, bevor du etwas weitergibst.</li>
           <li><b>An den Entwickler wird nichts gesendet.</b></li>
         </ul>
         <div class="block">
           <h3>Was auf deinem PC liegt</h3>
           <dl class="where">
-            <div><dt class="mono">%APPDATA%\Vanta</dt><dd>Fast alles: je Instanz ein Ordner mit Mods, Welten und Screenshots, dazu die gemeinsamen Spieldateien mit Java, ein Zwischenspeicher, Vantas letzte zehn Logs und ein Verlauf. Zu deinem Konto stehen hier Spielername, UUID, Xbox-Kennung, ob dir das Spiel gehört und wann du dich angemeldet hast, aber kein Token. Enthält der Weg zu diesem Ordner Zeichen, die Java nicht lesen kann, nimmt Vanta stattdessen <span class="mono">%ProgramData%\Vanta-…</span>.</dd></div>
-            <div><dt class="mono">%LOCALAPPDATA%\io.github.danieldonx.vanta</dt><dd>Der Speicher des Fensters, darin die Einstellungen der Oberfläche.</dd></div>
-            <div><dt>Windows-Anmelde&shy;informations&shy;verwaltung</dt><dd>Die beiden Token, in Einträgen, die mit <span class="mono">Vanta/account/</span> beginnen.</dd></div>
+            <div><dt class="mono">%APPDATA%\Veldra</dt><dd>Fast alles: je Instanz ein Ordner mit Mods, Welten und Screenshots, dazu die gemeinsamen Spieldateien mit Java, ein Zwischenspeicher, Veldras letzte zehn Logs und ein Verlauf. Zu deinem Konto stehen hier Spielername, UUID, Xbox-Kennung, ob dir das Spiel gehört und wann du dich angemeldet hast, aber kein Token. Enthält der Weg zu diesem Ordner Zeichen, die Java nicht lesen kann, nimmt Veldra stattdessen <span class="mono">%ProgramData%\Veldra-…</span>.</dd></div>
+            <div><dt class="mono">%LOCALAPPDATA%\io.github.danieldonx.veldra</dt><dd>Der Speicher des Fensters, darin die Einstellungen der Oberfläche.</dd></div>
+            <div><dt>Windows-Anmelde&shy;informations&shy;verwaltung</dt><dd>Die beiden Token, in Einträgen, die mit <span class="mono">Veldra/account/</span> beginnen.</dd></div>
           </dl>
-          <p><b>Meldest du dich ab,</b> löscht Vanta die Token und die Angaben zu deinem Konto. Instanzen, Spieldateien und Logs bleiben; in den Logs des Spiels kann dein Spielername stehen. Die Erlaubnis, die du Vanta bei Microsoft gegeben hast, nimmst du in deinem Microsoft-Konto zurück.</p>
+          <p><b>Meldest du dich ab,</b> löscht Veldra die Token und die Angaben zu deinem Konto. Instanzen, Spieldateien und Logs bleiben; in den Logs des Spiels kann dein Spielername stehen. Die Erlaubnis, die du Veldra bei Microsoft gegeben hast, nimmst du in deinem Microsoft-Konto zurück.</p>
           <p><b>Löschst du eine Instanz,</b> ist ihr ganzer Ordner weg, auch die Welten und Screenshots darin, ohne Umweg über den Papierkorb. Gemeinsame Spieldateien bleiben, weil andere Instanzen sie brauchen können.</p>
         </div>
         <div class="block">
-          <h3>Mit wem Vanta spricht</h3>
-          <p class="sub">Vanta verbindet sich nur mit den Diensten, die es für seine Aufgabe braucht. Jeder davon sieht dabei deine IP-Adresse, wie bei jeder Verbindung im Internet, und dass Vanta fragt. Kommt ein Dienst dazu, steht er hier, bevor er in der App ist.</p>
+          <h3>Mit wem Veldra spricht</h3>
+          <p class="sub">Veldra verbindet sich nur mit den Diensten, die es für seine Aufgabe braucht. Jeder davon sieht dabei deine IP-Adresse, wie bei jeder Verbindung im Internet, und dass Veldra fragt. Kommt ein Dienst dazu, steht er hier, bevor er in der App ist.</p>
           <div class="grid grid-2">
-            <div class="card"><h3>Microsoft und Xbox Live</h3><p>Für die Anmeldung mit deinem Microsoft-Konto. Ist sie beim Öffnen von Vanta abgelaufen, erneuert Vanta sie einmal von selbst.</p></div>
-            <div class="card"><h3>Mojang</h3><p>Für Besitzprüfung und Profil vor jedem Spielstart sowie für die Spieldateien und das passende Java. Beim Öffnen holt Vanta die Listen der Spielversionen und der Java-Fassungen.</p></div>
-            <div class="card"><h3>Modrinth</h3><p>Für die Suche nach Mods, deren Download und Updates. Dabei gehen hin: deine Suchwörter; wonach du filterst und ordnest; wie weit du in der Liste bist; Spielversion und Mod-Loader, für die du suchst; die Kennungen der Projekte, nach deren Namen, Bildern oder Versionen Vanta fragt; und die Prüfsummen der Dateien in deinen Ordnern für Mods, Ressourcenpakete und Shader; daran erkennt Modrinth, welche es sind. Nach Updates sucht Vanta von selbst: kurz nach dem Öffnen, dann für jede Instanz höchstens alle sechs Stunden, und einmal gleich, wenn du selbst eine Mod in den Ordner gelegt hast. Vanta nennt sich dort mit Namen, Version und einer Kontaktangabe des Projekts, wie Modrinth es verlangt. Dein Konto nennt es nicht.</p><p>Die Bilder der Projekte, in der Suche und neben dem, was du installiert hast, lädt Vanta ebenfalls von dort (<span class="mono">cdn.modrinth.com</span>). Sie bleiben im Zwischenspeicher auf deinem PC; werden es mehr als 64 MB, löscht Vanta die ältesten.</p></div>
-            <div class="card"><h3>Die Mod-Loader</h3><p>Fabric, Quilt und NeoForge: für die Dateien des gewählten Loaders, von den Servern des jeweiligen Projekts. Nennt ein Loader eine Datei auf den Servern von Forge, darf Vanta sie dort holen.</p></div>
-            <div class="card"><h3>GitHub und GitLab</h3><p>Nur für Modpacks: Manche nennen einzelne Dateien, die nicht bei Modrinth liegen, sondern dort. Dann lädt Vanta sie von dort.</p></div>
-            <div class="card"><h3>Die Server aus deinen Server-Listen</h3><p>Für die Anzeige, ob ein Spielserver da ist und wie viele auf ihm spielen. Gefragt werden nur die Server, die in den Server-Listen deiner Instanzen stehen, weil du sie eingetragen hast oder ein Modpack sie mitbringt: wenn Vanta Server anzeigt (auf der Startseite und in der Suche) und jeder höchstens einmal in der Minute. Der Server erfährt dabei deine IP-Adresse und unter welchem Namen er gefragt wurde, sonst nichts über dich.</p></div>
+            <div class="card"><h3>Microsoft und Xbox Live</h3><p>Für die Anmeldung mit deinem Microsoft-Konto. Ist sie beim Öffnen von Veldra abgelaufen, erneuert Veldra sie einmal von selbst.</p></div>
+            <div class="card"><h3>Mojang</h3><p>Für Besitzprüfung und Profil vor jedem Spielstart sowie für die Spieldateien und das passende Java. Beim Öffnen holt Veldra die Listen der Spielversionen und der Java-Fassungen.</p></div>
+            <div class="card"><h3>Modrinth</h3><p>Für die Suche nach Mods, deren Download und Updates. Dabei gehen hin: deine Suchwörter; wonach du filterst und ordnest; wie weit du in der Liste bist; Spielversion und Mod-Loader der Instanz, für die du suchst oder für die Veldra nach Updates fragt; die Kennungen der Projekte, nach deren Namen, Bildern oder Versionen Veldra fragt; und die Prüfsummen der Dateien in deinen Ordnern für Mods, Ressourcenpakete und Shader; daran erkennt Modrinth, welche es sind. Nach Updates sucht Veldra von selbst: kurz nach dem Öffnen, dann für jede Instanz höchstens alle sechs Stunden, und einmal gleich, wenn du selbst eine Mod in den Ordner gelegt hast. Veldra nennt sich dort mit Namen, Version und einer Kontaktangabe des Projekts, wie Modrinth es verlangt. Dein Konto nennt es nicht.</p><p>Die Bilder der Projekte, in der Suche und neben dem, was du installiert hast, lädt Veldra ebenfalls von dort (<span class="mono">cdn.modrinth.com</span>). Sie bleiben im Zwischenspeicher auf deinem PC; werden es mehr als 64 MB, löscht Veldra die ältesten.</p></div>
+            <div class="card"><h3>Die Mod-Loader</h3><p>Fabric, Quilt und NeoForge: für die Dateien des gewählten Loaders, von den Servern des jeweiligen Projekts. Nennt ein Loader eine Datei auf den Servern von Forge, darf Veldra sie dort holen.</p></div>
+            <div class="card"><h3>GitHub und GitLab</h3><p>Nur für Modpacks: Manche nennen einzelne Dateien, die nicht bei Modrinth liegen, sondern dort. Dann lädt Veldra sie von dort.</p></div>
+            <div class="card"><h3>Die Server aus deinen Server-Listen</h3><p>Für die Anzeige, ob ein Spielserver da ist und wie viele auf ihm spielen. Gefragt werden nur die Server, die in den Server-Listen deiner Instanzen stehen, weil du sie eingetragen hast oder ein Modpack sie mitbringt: wenn Veldra Server anzeigt (auf der Startseite und in der Suche) und jeder höchstens einmal in der Minute. Der Server erfährt dabei deine IP-Adresse und unter welchem Namen er gefragt wurde, sonst nichts über dich.</p></div>
           </div>
           <details class="hosts">
             <summary>Alle Adressen im Einzelnen</summary>
-            <p>Andere Adressen fragt Vanta von sich aus nicht, außer den Servern aus deinen Server-Listen. Ein automatischer Test vergleicht diese Liste mit dem Code.</p>
+            <p>Andere Adressen fragt Veldra von sich aus nicht, außer den Servern aus deinen Server-Listen. Ein automatischer Test vergleicht diese Liste mit dem Code.</p>
             <dl>
               <dt>Microsoft und Xbox Live</dt>
               <dd><code>login.microsoftonline.com</code> <code>user.auth.xboxlive.com</code> <code>xsts.auth.xboxlive.com</code></dd>
@@ -443,10 +443,10 @@ a:hover{text-decoration-color:var(--accent)}
               <dt>Dateien aus Modpacks</dt>
               <dd><code>github.com</code> <code>raw.githubusercontent.com</code> <code>gitlab.com</code></dd>
             </dl>
-            <p>Einer dieser Dienste kann Vanta beim Laden an eine weitere Adresse schicken, so wie GitHub es bei Downloads tut. Dem folgt Vanta höchstens fünfmal und nur verschlüsselt (HTTPS). Bei der Anmeldung folgt es nie.</p>
+            <p>Einer dieser Dienste kann Veldra beim Laden an eine weitere Adresse schicken, so wie GitHub es bei Downloads tut. Dem folgt Veldra höchstens fünfmal und nur verschlüsselt (HTTPS). Bei der Anmeldung folgt es nie.</p>
           </details>
-          <p class="after sub">Später kommen dazu: die Frage, ob es eine neue Version von Vanta gibt, und der Download der beiden eigenen Extras. Wo Updates und Extras liegen werden, ist noch nicht entschieden; es wird hier stehen.</p>
-          <p class="sub">Das Spiel selbst und Mods, die du installierst, bauen eigene Verbindungen auf, etwa zu Mojang und zu den Servern, auf denen du spielst. Auch die kleinen Programme aus dem Installer von NeoForge, die Vanta beim Einrichten von NeoForge ausführt, können etwas nachladen. Darauf hat Vanta keinen Einfluss. Auch Microsoft Edge WebView2, der Teil von Windows, der Vantas Fenster zeichnet, kann von sich aus bei Microsoft nachfragen, etwa nach Updates. Vanta selbst lädt darin nur seine eigene Seite.</p>
+          <p class="after sub">Später kommt dazu: die Frage, ob es eine neue Version von Veldra gibt. Wo Updates liegen werden, ist noch nicht entschieden; es wird hier stehen.</p>
+          <p class="sub">Das Spiel selbst und Mods, die du installierst, bauen eigene Verbindungen auf, etwa zu Mojang und zu den Servern, auf denen du spielst. Auch die kleinen Programme aus dem Installer von NeoForge, die Veldra beim Einrichten von NeoForge ausführt, können etwas nachladen. Darauf hat Veldra keinen Einfluss. Auch Microsoft Edge WebView2, der Teil von Windows, der Veldras Fenster zeichnet, kann von sich aus bei Microsoft nachfragen, etwa nach Updates. Veldra selbst lädt darin nur seine eigene Seite.</p>
         </div>
         <div class="block">
           <h3>Diese Seite</h3>
@@ -457,15 +457,16 @@ a:hover{text-decoration-color:var(--accent)}
 
       <section class="sheet" id="quellcode">
         <h2>Quellcode</h2>
-        <p>Der Code von Vanta liegt auf GitHub unter <span class="mono">github.com/DanielDonx/vanta</span>. Das Repository ist privat; diese Seite ist das öffentliche Gesicht des Projekts.</p>
-        <p>Vanta ist von Grund auf neu geschrieben: Tauri 2 mit einem Kern in Rust und einer Oberfläche in React. Es enthält weder Code noch Grafiken aus anderen Launchern, keine Dateien des Spiels und keine Grafiken von Mojang oder Microsoft.</p>
+        <p>Der Code von Veldra liegt auf GitHub unter <span class="mono">github.com/DanielDonx/veldra</span>. Das Repository ist privat; diese Seite ist das öffentliche Gesicht des Projekts.</p>
+        <p>Veldra ist von Grund auf neu geschrieben: Tauri 2 mit einem Kern in Rust und einer Oberfläche in React. Es enthält weder Code noch Grafiken aus anderen Launchern, keine Dateien des Spiels und keine Grafiken von Mojang oder Microsoft.</p>
       </section>
 
       <section class="sheet" id="kontakt">
         <h2>Kontakt und Verantwortung</h2>
-        <p>Vanta wird von einer Privatperson entwickelt und betrieben: DanielDonx (GitHub). Für Vanta ist allein diese Person verantwortlich. Mojang und Microsoft sind nicht beteiligt und leisten keine Hilfe für Vanta.</p>
-        <p>Fragen, Hinweise und Beschwerden zu Vanta bitte per E-Mail an:</p>
+        <p>Veldra wird von einer Privatperson entwickelt und betrieben: DanielDonx (GitHub). Für Veldra ist allein diese Person verantwortlich. Mojang und Microsoft sind nicht beteiligt und leisten keine Hilfe für Veldra.</p>
+        <p>Fragen, Hinweise und Beschwerden zu Veldra bitte per E-Mail an:</p>
         <p><a href="mailto:vanta-launcher@outlook.de">vanta-launcher@outlook.de</a></p>
+        <p class="sub">Bis zum 27. Dezember 2026 hieß das Projekt „Vanta“; das Postfach trägt noch diesen Namen. Mit anderen Programmen namens Vanta hat Veldra nichts zu tun.</p>
       </section>
 
     </div>
@@ -479,11 +480,11 @@ a:hover{text-decoration-color:var(--accent)}
   <section class="hero">
     <div class="wrap"><div class="hero-in">
       <p class="chip">In development · no public download</p>
-      <h1>Vanta</h1>
+      <h1>Veldra</h1>
       <p class="lead">An independent launcher for Minecraft: Java Edition. Instances, mods and ready-made packs in one place, for Windows.</p>
       <div class="notice">
         <p class="notice-official">NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.</p>
-        <p class="notice-own">Vanta is an independent, third-party application made by one private individual.</p>
+        <p class="notice-own">Veldra is an independent, third-party application made by one private individual.</p>
       </div>
     </div></div>
   </section>
@@ -492,44 +493,44 @@ a:hover{text-decoration-color:var(--accent)}
     <div class="wrap">
 
       <section class="sheet" id="about">
-        <h2>What Vanta is</h2>
-        <p>Vanta is a launcher: a program that sets up and starts Minecraft: Java Edition. It keeps several setups of the game apart (“instances”, each with its own version, mods and folder), installs mods, and turns ready-made mod sets into an instance with one click. Vanta is not finished, and nobody can play with it yet; how far along it is, you can read under <a href="#status">Status</a>.</p>
-        <p>The mod sets are lists: Vanta downloads the mods themselves from Modrinth only when a set is installed. Vanta ships neither mods nor a modified game.</p>
-        <p>Vanta is a hobby project by one private individual, DanielDonx. It is made for personal use and for a few friends. The design and artwork are entirely original; the code is newly written and builds on open-source components such as Tauri and React. Vanta runs on Windows 11 (64-bit) and comes in German and English.</p>
+        <h2>What Veldra is</h2>
+        <p>Veldra is a launcher: a program that sets up and starts Minecraft: Java Edition. It keeps several setups of the game apart (“instances”, each with its own version, mods and folder), installs mods, and turns ready-made mod sets into an instance with one click. Veldra is not finished, and nobody can play with it yet; how far along it is, you can read under <a href="#status">Status</a>.</p>
+        <p>The mod sets are lists: Veldra downloads the mods themselves from Modrinth only when a set is installed. Veldra ships neither mods nor a modified game.</p>
+        <p>Veldra is a hobby project by one private individual, DanielDonx. It is made for personal use and for a few friends. The design and artwork are entirely original; the code is newly written and builds on open-source components such as Tauri and React. Veldra runs on Windows 11 (64-bit) and comes in German and English.</p>
         <div class="grid grid-4">
-          <div class="card"><h3>Free</h3><p>Vanta costs nothing. There is nothing to buy and nothing to unlock.</p></div>
+          <div class="card"><h3>Free</h3><p>Veldra costs nothing, and there is nothing to buy.</p></div>
           <div class="card"><h3>No shop</h3><p>No paid features, no cosmetics, no capes.</p></div>
           <div class="card"><h3>No advertising</h3><p>Neither in the app nor on this page.</p></div>
-          <div class="card"><h3>No telemetry</h3><p>Vanta sends nothing to its developer. It counts your playtime only for you, on your PC.</p></div>
+          <div class="card"><h3>No telemetry</h3><p>Veldra sends nothing to its developer. It counts your playtime only for you, on your PC.</p></div>
         </div>
       </section>
 
       <!-- STAND (englisch): gleichzeitig mit dem deutschen Abschnitt nachführen. -->
       <section class="sheet" id="status">
         <h2>Status <span class="tag">December 27, 2026</span></h2>
-        <p>Vanta is not finished. There is no public download, and nobody can play with Vanta yet: Mojang has to approve its sign-in first.</p>
+        <p>Veldra is not finished. There is no public download, and nobody can play with Veldra yet: Mojang has to approve its sign-in first.</p>
         <div class="grid grid-3">
           <div class="card">
             <p class="state state-done">Built and tested</p>
             <ul>
               <li><b>The interface:</b> every screen, in German and English, connected to the core.</li>
-              <li><b>The core:</b> It downloads the game and the matching Java runtime from Mojang, sets up Fabric, Quilt and NeoForge, installs mods and modpacks from Modrinth, and starts the game. Vanta has never started the real game so far; in the tests, a small stand-in program takes its place.</li>
-              <li><b>Sign-in with Microsoft,</b> as described <a href="#sign-in">further down</a>. It has only been tested against copies of the services on the developer's own PC. It has never been used with the real services.</li>
+              <li><b>The core:</b> It downloads the game and the matching Java runtime from Mojang, sets up Fabric, Quilt and NeoForge, installs mods and modpacks from Modrinth, and starts the game. Veldra has never started the real game so far; in the tests, a small stand-in program takes its place.</li>
+              <li><b>Sign-in with Microsoft,</b> as described <a href="#sign-in">further down</a>. With the real services it gets as far as the Minecraft services, which refuse it until Mojang has approved Veldra.</li>
               <li><b>An installer for Windows.</b> It is not offered to the public.</li>
             </ul>
           </div>
           <div class="card">
             <p class="state state-now">Next</p>
             <ul>
-              <li><b>The final checks:</b> Vanta gets one more full review, and what turns up gets fixed.</li>
-              <li><b>Approval by Mojang:</b> Mojang reviews every new launcher by hand. Until then, the Minecraft services refuse the sign-in, and without a sign-in Vanta does not start the game.</li>
+              <li><b>The final checks:</b> Veldra gets one more full review, and what turns up gets fixed.</li>
+              <li><b>Approval by Mojang:</b> Mojang reviews every new launcher by hand. Until then, the Minecraft services refuse the sign-in, and without a sign-in Veldra does not start the game.</li>
             </ul>
           </div>
           <div class="card">
             <p class="state state-next">Planned</p>
             <ul>
-              <li><b>The first one-click packs.</b> Setting them up is built, but the list of packs is still empty. Two mods by the developer (Prism and SkyLyrics) will join them as optional, free extras.</li>
-              <li>Whether Vanta will also set up Forge is undecided. Today it refuses Forge.</li>
+              <li><b>The first one-click packs.</b> Setting them up is built, but the list of packs is still empty.</li>
+              <li>Whether Veldra will also set up Forge is undecided. Today it refuses Forge.</li>
             </ul>
           </div>
         </div>
@@ -537,10 +538,10 @@ a:hover{text-decoration-color:var(--accent)}
 
       <section class="sheet" id="screenshots">
         <h2>Screenshots</h2>
-        <p class="sub">This is what the interface looks like today. All pictures come from Vanta itself and show sample data: account, instances, packs and numbers are made up. Vanta generates the landscapes in code, one per instance.</p>
+        <p class="sub">This is what the interface looks like today. All pictures come from Veldra itself and show sample data: account, instances, packs and numbers are made up. Veldra generates the landscapes in code, one per instance.</p>
         <div class="grid grid-2 shots">
           <figure>
-            <a href="bilder/start-en.webp"><img src="bilder/start-en.webp" width="1280" height="800" loading="lazy" decoding="async" alt="Vanta's home screen: a pixelated evening landscape fills the window. On top of it the instance name “PvP Arena”, a large “Play” button and, at the bottom, a row of six instances."></a>
+            <a href="bilder/start-en.webp"><img src="bilder/start-en.webp" width="1280" height="800" loading="lazy" decoding="async" alt="Veldra's home screen: a pixelated evening landscape fills the window. On top of it the instance name “PvP Arena”, a large “Play” button and, at the bottom, a row of six instances."></a>
             <figcaption><b>Home.</b> The selected instance fills the window; the Play button is always within reach. The instance with Forge is only an example.</figcaption>
           </figure>
           <figure>
@@ -552,7 +553,7 @@ a:hover{text-decoration-color:var(--accent)}
             <figcaption><b>Discover.</b> Mods, resource packs and shaders that fit the selected instance. In the app, the list comes from Modrinth. The well-known mods in the picture are only examples, and their icons and numbers are placeholders.</figcaption>
           </figure>
           <figure>
-            <a href="bilder/pakete-en.webp"><img src="bilder/pakete-en.webp" width="1280" height="800" loading="lazy" decoding="async" alt="“Packs” page: six ready-made mod sets such as “FPS-Boost” and “Vanilla+”, each with a button to install it; on the right, two extras made by DanielDonx."></a>
+            <a href="bilder/pakete-en.webp"><img src="bilder/pakete-en.webp" width="1280" height="800" loading="lazy" decoding="async" alt="“Packs” page: six ready-made mod sets such as “FPS-Boost” and “Vanilla+”, each with a button to install it; on the right, a still empty space for mods made by the developer."></a>
             <figcaption><b>Packs.</b> Ready-made mod sets that create a new instance with one click. The packs in the picture are examples; the real ones are still to come.</figcaption>
           </figure>
         </div>
@@ -562,32 +563,32 @@ a:hover{text-decoration-color:var(--accent)}
         <h2>How signing in works <span class="tag">Built · waiting for Mojang's approval</span></h2>
         <p>To play, you need your Microsoft account. Signing in runs entirely through Microsoft, in your own browser:</p>
         <ol class="steps">
-          <li>You click “Sign in with Microsoft” in Vanta. Vanta opens Microsoft's sign-in page <b>in your regular browser</b>, not in a window of its own.</li>
-          <li>You sign in at Microsoft. <b>You type your password only there; Vanta never sees it.</b></li>
-          <li>Microsoft asks whether Vanta may sign you in to Xbox Live. Only after you agree does Microsoft send back a one-time code, to an address on your own PC, not to a server of Vanta. Vanta listens there only while the sign-in is running, for ten minutes at most. It exchanges the code for sign-in tokens directly with Microsoft.</li>
-          <li>With that token, Vanta signs you in to Xbox Live and then to the Minecraft services.</li>
-          <li>Vanta asks the Minecraft services <b>whether you may play Minecraft: Java Edition,</b> because you bought it or through Game Pass, and reads the player name and the UUID from your profile.</li>
-          <li>Vanta keeps two tokens in the <b>Windows Credential Manager</b>, the protected store of Windows: one for the Minecraft services and one that renews the sign-in. Vanta never writes them to a file. If the first one is about to expire, Vanta gets a new one before the game starts. When you sign out, it deletes both.</li>
+          <li>You click “Sign in with Microsoft” in Veldra. Veldra opens Microsoft's sign-in page <b>in your regular browser</b>, not in a window of its own.</li>
+          <li>You sign in at Microsoft. <b>You type your password only there; Veldra never sees it.</b></li>
+          <li>Microsoft asks whether Veldra may sign you in to Xbox Live. Only after you agree does Microsoft send back a one-time code, to an address on your own PC, not to a server of Veldra. Veldra listens there only while the sign-in is running, for ten minutes at most. It exchanges the code for sign-in tokens directly with Microsoft.</li>
+          <li>With that token, Veldra signs you in to Xbox Live and then to the Minecraft services.</li>
+          <li>Veldra asks the Minecraft services <b>whether you may play Minecraft: Java Edition,</b> because you bought it or through Game Pass, and reads the player name and the UUID from your profile.</li>
+          <li>Veldra keeps two tokens in the <b>Windows Credential Manager</b>, the protected store of Windows: one for the Minecraft services and one that renews the sign-in. Veldra never writes them to a file. If the first one is about to expire, Veldra gets a new one before the game starts. When you sign out, it deletes both.</li>
         </ol>
 
         <figure class="shot-wide">
-          <img src="bilder/anmelden-en.webp" width="1280" height="800" loading="lazy" decoding="async" alt="First start of Vanta: “Welcome to Vanta”, below it a large “Sign in with Microsoft” button, next to it “Create first instance”, and the sentence “You need your Microsoft account to play.”">
+          <img src="bilder/anmelden-en.webp" width="1280" height="800" loading="lazy" decoding="async" alt="First start of Veldra: “Welcome to Veldra”, below it a large “Sign in with Microsoft” button, next to it “Create first instance”, and the sentence “You need your Microsoft account to play.”">
           <figcaption>The first start. The button opens Microsoft's sign-in page in the browser.</figcaption>
         </figure>
 
         <div class="block">
           <h3>Only owners of the game can play</h3>
-          <p>Vanta starts the game only for accounts that own Minecraft: Java Edition or may play it through Game Pass. Vanta asks the Minecraft services about this before every single start; without their answer nothing starts, so not without internet access either. There are no offline accounts, no “cracked” accounts, no demo mode and no test mode that skips this check. The game itself is available from Mojang at <a href="https://www.minecraft.net/" rel="noopener noreferrer">minecraft.net</a>.</p>
+          <p>Veldra starts the game only for accounts that own Minecraft: Java Edition or may play it through Game Pass. Veldra asks the Minecraft services about this before every single start; without their answer nothing starts, so not without internet access either. There are no offline accounts, no “cracked” accounts, no demo mode and no test mode that skips this check. The game itself is available from Mojang at <a href="https://www.minecraft.net/" rel="noopener noreferrer">minecraft.net</a>.</p>
         </div>
 
         <div class="block">
-          <h3>What Vanta never does</h3>
+          <h3>What Veldra never does</h3>
           <ul class="plain">
-            <li>Vanta offers <b>no offline or cracked accounts</b> and no third-party authentication services.</li>
-            <li>Vanta uses <b>only its own application ID</b> with Microsoft, never that of another launcher.</li>
-            <li>Vanta <b>ships no game files</b> and distributes no modified versions of the game. The game is downloaded directly from Mojang's servers during setup.</li>
-            <li>Vanta contains <b>no logos, artwork, fonts or sounds</b> of Mojang or Microsoft.</li>
-            <li>Vanta sells nothing: no capes, no cosmetics, no in-game advantages.</li>
+            <li>Veldra offers <b>no offline or cracked accounts</b> and no third-party authentication services.</li>
+            <li>Veldra uses <b>only its own application ID</b> with Microsoft, never that of another launcher.</li>
+            <li>Veldra <b>ships no game files</b> and distributes no modified versions of the game. The game is downloaded directly from Mojang's servers during setup.</li>
+            <li>Veldra contains <b>no logos, artwork, fonts or sounds</b> of Mojang or Microsoft.</li>
+            <li>Veldra sells nothing: no capes, no cosmetics, no in-game advantages.</li>
           </ul>
         </div>
 
@@ -596,37 +597,37 @@ a:hover{text-decoration-color:var(--accent)}
 
       <section class="sheet" id="data">
         <h2>What happens to your data</h2>
-        <p>In short: Vanta collects nothing. What Vanta stores is kept on your PC; the only things that leave it are what the services listed below need for their job. Vanta has no server of its own, no user accounts of its own and no analytics.</p>
+        <p>In short: Veldra collects nothing. What Veldra stores is kept on your PC; the only things that leave it are what the services listed below need for their job. Veldra has no server of its own, no user accounts of its own and no analytics.</p>
         <ul class="plain">
-          <li><b>Your password</b> is typed only on Microsoft's page. Vanta never gets to see it.</li>
-          <li><b>The sign-in tokens</b> are sent only to the Microsoft, Xbox and Minecraft services they are meant for. When the game starts, Vanta hands it its session token, as every launcher does; without it the game could not sign you in to servers.</li>
-          <li><b>Logs</b> stay on your PC. In the log that Vanta shows you and lets you copy, tokens, session IDs and your Windows user name are already removed. While a game is running, its output is still in the instance folder uncleaned; once it has ended, Vanta rewrites it cleaned. Vanta does not change what the game itself writes to its <span class="mono">logs</span> and <span class="mono">crash-reports</span> folders. Old versions of the game write their session token to their output and to their log: look through those files before you pass anything on.</li>
+          <li><b>Your password</b> is typed only on Microsoft's page. Veldra never gets to see it.</li>
+          <li><b>The sign-in tokens</b> are sent only to the Microsoft, Xbox and Minecraft services they are meant for. When the game starts, Veldra hands it its session token, as every launcher does; without it the game could not sign you in to servers.</li>
+          <li><b>Logs</b> stay on your PC. In the log that Veldra shows you and lets you copy, tokens, session IDs and your Windows user name are already removed. While a game is running, its output is still in the instance folder uncleaned; once it has ended, Veldra rewrites it cleaned. Veldra does not change what the game itself writes to its <span class="mono">logs</span> and <span class="mono">crash-reports</span> folders. Old versions of the game write their session token to their output and to their log: look through those files before you pass anything on.</li>
           <li><b>Nothing is sent to the developer.</b></li>
         </ul>
         <div class="block">
           <h3>What is stored on your PC</h3>
           <dl class="where">
-            <div><dt class="mono">%APPDATA%\Vanta</dt><dd>Almost everything: one folder per instance with mods, worlds and screenshots, plus the shared game files with Java, a cache, Vanta's last ten logs and a history. About your account, it holds the player name, UUID, Xbox ID, whether you own the game and when you signed in, but no token. If the path to this folder contains characters that Java cannot read, Vanta uses <span class="mono">%ProgramData%\Vanta-…</span> instead.</dd></div>
-            <div><dt class="mono">%LOCALAPPDATA%\io.github.danieldonx.vanta</dt><dd>The storage of the window, including the settings of the interface.</dd></div>
-            <div><dt>Windows Credential Manager</dt><dd>The two tokens, in entries that start with <span class="mono">Vanta/account/</span>.</dd></div>
+            <div><dt class="mono">%APPDATA%\Veldra</dt><dd>Almost everything: one folder per instance with mods, worlds and screenshots, plus the shared game files with Java, a cache, Veldra's last ten logs and a history. About your account, it holds the player name, UUID, Xbox ID, whether you own the game and when you signed in, but no token. If the path to this folder contains characters that Java cannot read, Veldra uses <span class="mono">%ProgramData%\Veldra-…</span> instead.</dd></div>
+            <div><dt class="mono">%LOCALAPPDATA%\io.github.danieldonx.veldra</dt><dd>The storage of the window, including the settings of the interface.</dd></div>
+            <div><dt>Windows Credential Manager</dt><dd>The two tokens, in entries that start with <span class="mono">Veldra/account/</span>.</dd></div>
           </dl>
-          <p><b>When you sign out,</b> Vanta deletes the tokens and what it holds about your account. Instances, game files and logs stay; the logs of the game may contain your player name. The permission you gave Vanta at Microsoft can be withdrawn in your Microsoft account.</p>
+          <p><b>When you sign out,</b> Veldra deletes the tokens and what it holds about your account. Instances, game files and logs stay; the logs of the game may contain your player name. The permission you gave Veldra at Microsoft can be withdrawn in your Microsoft account.</p>
           <p><b>When you delete an instance,</b> its whole folder is gone, including the worlds and screenshots in it, without passing through the Recycle Bin. Shared game files stay, because other instances may need them.</p>
         </div>
         <div class="block">
-          <h3>Who Vanta talks to</h3>
-          <p class="sub">Vanta connects only to the services it needs for its job. Each of them sees your IP address, as with any connection on the internet, and that it is Vanta asking. If a service is added, it will be listed here before it is in the app.</p>
+          <h3>Who Veldra talks to</h3>
+          <p class="sub">Veldra connects only to the services it needs for its job. Each of them sees your IP address, as with any connection on the internet, and that it is Veldra asking. If a service is added, it will be listed here before it is in the app.</p>
           <div class="grid grid-2">
-            <div class="card"><h3>Microsoft and Xbox Live</h3><p>To sign you in with your Microsoft account. If the sign-in has expired when Vanta opens, Vanta renews it once on its own.</p></div>
-            <div class="card"><h3>Mojang</h3><p>For the ownership check and your profile before every start of the game, and for the game files and the matching Java runtime. When it opens, Vanta gets the lists of game versions and Java runtimes.</p></div>
-            <div class="card"><h3>Modrinth</h3><p>To search for mods, download them and find updates. This sends your search terms, your filters and sort order, how far down the list you are, the game version and mod loader you search for, the IDs of the projects whose names, pictures or versions Vanta asks for, and the checksums of the files in your folders for mods, resource packs and shaders; Modrinth uses them to tell which files they are. Vanta looks for updates on its own: shortly after it opens, then every six hours at most for each instance, and once right away when you have put a mod into the folder yourself. Vanta identifies itself there by name, version and a contact detail of the project, as Modrinth requires. It does not mention your account.</p><p>Vanta also loads the pictures of the projects from there (<span class="mono">cdn.modrinth.com</span>), in the search and next to what you have installed. They stay in the cache on your PC; once there are more than 64 MB, Vanta deletes the oldest.</p></div>
-            <div class="card"><h3>The mod loaders</h3><p>Fabric, Quilt and NeoForge: for the files of the loader you choose, from the servers of that project. If a loader names a file on Forge's servers, Vanta may get it there.</p></div>
-            <div class="card"><h3>GitHub and GitLab</h3><p>Only for modpacks: some name single files that are not hosted by Modrinth but there. Vanta then downloads them from there.</p></div>
-            <div class="card"><h3>The servers in your server lists</h3><p>To show whether a game server is up and how many people play on it. Vanta only asks the servers in the server lists of your instances, whether you added them or a modpack brought them: when it shows servers (on the home page and in the search), and each one at most once a minute. The server learns your IP address and the name it was asked by, and nothing else about you.</p></div>
+            <div class="card"><h3>Microsoft and Xbox Live</h3><p>To sign you in with your Microsoft account. If the sign-in has expired when Veldra opens, Veldra renews it once on its own.</p></div>
+            <div class="card"><h3>Mojang</h3><p>For the ownership check and your profile before every start of the game, and for the game files and the matching Java runtime. When it opens, Veldra gets the lists of game versions and Java runtimes.</p></div>
+            <div class="card"><h3>Modrinth</h3><p>To search for mods, download them and find updates. This sends your search terms, your filters and sort order, how far down the list you are, the game version and mod loader of the instance you search for or Veldra checks for updates, the IDs of the projects whose names, pictures or versions Veldra asks for, and the checksums of the files in your folders for mods, resource packs and shaders; Modrinth uses them to tell which files they are. Veldra looks for updates on its own: shortly after it opens, then every six hours at most for each instance, and once right away when you have put a mod into the folder yourself. Veldra identifies itself there by name, version and a contact detail of the project, as Modrinth requires. It does not mention your account.</p><p>Veldra also loads the pictures of the projects from there (<span class="mono">cdn.modrinth.com</span>), in the search and next to what you have installed. They stay in the cache on your PC; once there are more than 64 MB, Veldra deletes the oldest.</p></div>
+            <div class="card"><h3>The mod loaders</h3><p>Fabric, Quilt and NeoForge: for the files of the loader you choose, from the servers of that project. If a loader names a file on Forge's servers, Veldra may get it there.</p></div>
+            <div class="card"><h3>GitHub and GitLab</h3><p>Only for modpacks: some name single files that are not hosted by Modrinth but there. Veldra then downloads them from there.</p></div>
+            <div class="card"><h3>The servers in your server lists</h3><p>To show whether a game server is up and how many people play on it. Veldra only asks the servers in the server lists of your instances, whether you added them or a modpack brought them: when it shows servers (on the home page and in the search), and each one at most once a minute. The server learns your IP address and the name it was asked by, and nothing else about you.</p></div>
           </div>
           <details class="hosts">
             <summary>Every address in detail</summary>
-            <p>Vanta asks no other addresses on its own, except the servers in your server lists. An automated test compares this list with the code.</p>
+            <p>Veldra asks no other addresses on its own, except the servers in your server lists. An automated test compares this list with the code.</p>
             <dl>
               <dt>Microsoft and Xbox Live</dt>
               <dd><code>login.microsoftonline.com</code> <code>user.auth.xboxlive.com</code> <code>xsts.auth.xboxlive.com</code></dd>
@@ -639,10 +640,10 @@ a:hover{text-decoration-color:var(--accent)}
               <dt>Files from modpacks</dt>
               <dd><code>github.com</code> <code>raw.githubusercontent.com</code> <code>gitlab.com</code></dd>
             </dl>
-            <p>One of these services may send Vanta on to another address when it downloads something, as GitHub does with downloads. Vanta follows five times at most and only over encrypted connections (HTTPS). During sign-in it never follows.</p>
+            <p>One of these services may send Veldra on to another address when it downloads something, as GitHub does with downloads. Veldra follows five times at most and only over encrypted connections (HTTPS). During sign-in it never follows.</p>
           </details>
-          <p class="after sub">Later additions: a check whether a new version of Vanta exists, and the download of the two extras by the developer. Where updates and extras will be hosted has not been decided yet; it will be stated here.</p>
-          <p class="sub">The game itself and the mods you install make connections of their own, for example to Mojang and to the servers you play on. The small programs from the NeoForge installer, which Vanta runs when it sets up NeoForge, may also download something. Vanta has no control over those connections. Microsoft Edge WebView2, the part of Windows that draws Vanta's window, may also contact Microsoft on its own, for example about updates. Vanta itself loads only its own page in it.</p>
+          <p class="after sub">A later addition: a check whether a new version of Veldra exists. Where updates will be hosted has not been decided yet; it will be stated here.</p>
+          <p class="sub">The game itself and the mods you install make connections of their own, for example to Mojang and to the servers you play on. The small programs from the NeoForge installer, which Veldra runs when it sets up NeoForge, may also download something. Veldra has no control over those connections. Microsoft Edge WebView2, the part of Windows that draws Veldra's window, may also contact Microsoft on its own, for example about updates. Veldra itself loads only its own page in it.</p>
         </div>
         <div class="block">
           <h3>This page</h3>
@@ -653,15 +654,16 @@ a:hover{text-decoration-color:var(--accent)}
 
       <section class="sheet" id="source">
         <h2>Source code</h2>
-        <p>Vanta's code lives on GitHub at <span class="mono">github.com/DanielDonx/vanta</span>. The repository is private; this page is the public face of the project.</p>
-        <p>Vanta is written from scratch: Tauri 2 with a core in Rust and an interface in React. It contains no code or artwork from other launchers, no files of the game and no artwork by Mojang or Microsoft.</p>
+        <p>Veldra's code lives on GitHub at <span class="mono">github.com/DanielDonx/veldra</span>. The repository is private; this page is the public face of the project.</p>
+        <p>Veldra is written from scratch: Tauri 2 with a core in Rust and an interface in React. It contains no code or artwork from other launchers, no files of the game and no artwork by Mojang or Microsoft.</p>
       </section>
 
       <section class="sheet" id="contact">
         <h2>Contact and responsibility</h2>
-        <p>Vanta is developed and run by one private individual: DanielDonx (GitHub). That person alone is responsible for Vanta. Mojang and Microsoft are not involved and do not provide support for Vanta.</p>
-        <p>Please send questions, reports and complaints about Vanta by e-mail to:</p>
+        <p>Veldra is developed and run by one private individual: DanielDonx (GitHub). That person alone is responsible for Veldra. Mojang and Microsoft are not involved and do not provide support for Veldra.</p>
+        <p>Please send questions, reports and complaints about Veldra by e-mail to:</p>
         <p><a href="mailto:vanta-launcher@outlook.de">vanta-launcher@outlook.de</a></p>
+        <p class="sub">Until December 27, 2026 the project was called “Vanta”; the mailbox still carries that name. Veldra has nothing to do with other programs called Vanta.</p>
       </section>
 
     </div>
@@ -674,12 +676,12 @@ a:hover{text-decoration-color:var(--accent)}
     <p class="notice-official" lang="en">NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.</p>
   </div>
   <div class="l-de" lang="de">
-    <p>Alle Rechte am Namen, an der Marke und an den Inhalten von Minecraft liegen bei Mojang und Microsoft. Microsoft, Xbox, Windows, Edge, Modrinth, Fabric, NeoForge, Forge, Quilt, GitHub und GitLab sind Namen und Marken ihrer jeweiligen Inhaber und werden hier nur beschreibend genannt. Vanta ist mit keinem von ihnen verbunden.</p>
+    <p>Alle Rechte am Namen, an der Marke und an den Inhalten von Minecraft liegen bei Mojang und Microsoft. Microsoft, Xbox, Windows, Edge, Modrinth, Fabric, NeoForge, Forge, Quilt, GitHub und GitLab sind Namen und Marken ihrer jeweiligen Inhaber und werden hier nur beschreibend genannt. Veldra ist mit keinem von ihnen verbunden.</p>
     <p>Schriften: Sora, Inter und Geist Mono unter der SIL Open Font License 1.1 (<a href="fonts/LICENSE-sora.txt">Sora</a>, <a href="fonts/LICENSE-inter.txt">Inter</a>, <a href="fonts/LICENSE-geist-mono.txt">Geist Mono</a>). Alle Bilder und Grafiken dieser Seite sind eigene Arbeiten.</p>
     <p>Stand dieser Seite: 27. Dezember 2026.</p>
   </div>
   <div class="l-en" lang="en">
-    <p>All rights in the Minecraft name, brand and assets belong to Mojang and Microsoft. Microsoft, Xbox, Windows, Edge, Modrinth, Fabric, NeoForge, Forge, Quilt, GitHub and GitLab are names and trademarks of their respective owners and are mentioned here only to describe what Vanta does. Vanta is not affiliated with any of them.</p>
+    <p>All rights in the Minecraft name, brand and assets belong to Mojang and Microsoft. Microsoft, Xbox, Windows, Edge, Modrinth, Fabric, NeoForge, Forge, Quilt, GitHub and GitLab are names and trademarks of their respective owners and are mentioned here only to describe what Veldra does. Veldra is not affiliated with any of them.</p>
     <p>Fonts: Sora, Inter and Geist Mono under the SIL Open Font License 1.1 (<a href="fonts/LICENSE-sora.txt">Sora</a>, <a href="fonts/LICENSE-inter.txt">Inter</a>, <a href="fonts/LICENSE-geist-mono.txt">Geist Mono</a>). All pictures and artwork on this page are original work.</p>
     <p>This page was last updated on December 27, 2026.</p>
   </div>
