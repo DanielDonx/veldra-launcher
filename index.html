@@ -411,7 +411,7 @@ a:hover{text-decoration-color:var(--accent)}
           <h3>Was auf deinem PC liegt</h3>
           <dl class="where">
             <div><dt class="mono">%APPDATA%\Veldra</dt><dd>Fast alles: je Instanz ein Ordner mit Mods, Welten und Screenshots, dazu die gemeinsamen Spieldateien mit Java, ein Zwischenspeicher, Veldras letzte zehn Logs und ein Verlauf. Zu jedem angemeldeten Konto stehen hier Spielername, UUID, Skin, Xbox-Kennung, ob dir das Spiel gehört und wann du dich angemeldet hast, aber kein Token. Skins, die du in Veldra sammelst, liegen auf deinem PC, bis du sie löschst. Enthält der Weg zu diesem Ordner Zeichen, die Java nicht lesen kann, nimmt Veldra stattdessen <span class="mono">%ProgramData%\Veldra-…</span>.</dd></div>
-            <div><dt class="mono">%LOCALAPPDATA%\io.github.danieldonx.veldra</dt><dd>Der Speicher des Fensters, darin die Einstellungen der Oberfläche.</dd></div>
+            <div><dt class="mono">%LOCALAPPDATA%\io.github.danieldonx.veldra</dt><dd>Der Speicher des Fensters, darin die Einstellungen der Oberfläche. Dazu eine kleine Notiz auf deinem PC: wann Veldra zuletzt nach einer neuen Version gesucht und was es gefunden hat.</dd></div>
             <div><dt>Windows-Anmelde&shy;informations&shy;verwaltung</dt><dd>Die beiden Token jedes Kontos, in Einträgen, die mit <span class="mono">Veldra/account/</span> beginnen.</dd></div>
           </dl>
           <p><b>Meldest du ein Konto ab,</b> löscht Veldra seine Token und die Angaben dazu; andere Konten bleiben angemeldet. Instanzen, Spieldateien und Logs bleiben; in den Logs des Spiels kann dein Spielername stehen. Die Erlaubnis, die du Veldra bei Microsoft gegeben hast, nimmst du in deinem Microsoft-Konto zurück.</p>
@@ -425,7 +425,7 @@ a:hover{text-decoration-color:var(--accent)}
             <div class="card"><h3>Mojang</h3><p>Für Besitzprüfung und Profil vor jedem Spielstart, für das Bild deines Skins sowie für die Spieldateien und das passende Java. Beim Öffnen holt Veldra die Listen der Spielversionen und der Java-Fassungen. Wechselst du in Veldra Skin oder Umhang, schickt Veldra deine Wahl an Mojang, und nur auf deinen Klick. Eigene Umhänge hat Veldra nicht.</p></div>
             <div class="card"><h3>Modrinth</h3><p>Für die Suche nach Mods, deren Download und Updates. Dabei gehen hin: deine Suchwörter; wonach du filterst und ordnest; wie weit du in der Liste bist; Spielversion und Mod-Loader der Instanz, für die du suchst oder für die Veldra nach Updates fragt; die Kennungen der Projekte, nach deren Namen, Bildern oder Versionen Veldra fragt; und die Prüfsummen der Dateien in deinen Ordnern für Mods, Ressourcenpakete und Shader; daran erkennt Modrinth, welche es sind. Nach Updates sucht Veldra von selbst: kurz nach dem Öffnen, dann für jede Instanz höchstens alle sechs Stunden, und einmal gleich, wenn du selbst eine Mod in den Ordner gelegt hast. Veldra nennt sich dort mit Namen, Version und einer Kontaktangabe des Projekts, wie Modrinth es verlangt. Dein Konto nennt es nicht.</p><p>Die Bilder der Projekte, in der Suche und neben dem, was du installiert hast, lädt Veldra ebenfalls von dort (<span class="mono">cdn.modrinth.com</span>). Sie bleiben im Zwischenspeicher auf deinem PC; werden es mehr als 64 MB, löscht Veldra die ältesten.</p></div>
             <div class="card"><h3>Die Mod-Loader</h3><p>Fabric, Quilt und NeoForge: für die Dateien des gewählten Loaders, von den Servern des jeweiligen Projekts. Nennt ein Loader eine Datei auf den Servern von Forge, darf Veldra sie dort holen.</p></div>
-            <div class="card"><h3>GitHub und GitLab</h3><p>Nur für Modpacks: Manche nennen einzelne Dateien, die nicht bei Modrinth liegen, sondern dort. Dann lädt Veldra sie von dort.</p></div>
+            <div class="card"><h3>GitHub und GitLab</h3><p>Hier liegen Veldras eigene Updates. Sonst nur für Modpacks: Manche nennen einzelne Dateien, die nicht bei Modrinth liegen, sondern dort. Dann lädt Veldra sie von dort.</p></div>
             <div class="card"><h3>Die Server aus deinen Server-Listen</h3><p>Für die Anzeige, ob ein Spielserver da ist und wie viele auf ihm spielen. Gefragt werden nur die Server, die in den Server-Listen deiner Instanzen stehen, weil du sie eingetragen hast oder ein Modpack sie mitbringt: wenn Veldra Server anzeigt (auf der Startseite und in der Suche) und jeder höchstens einmal in der Minute. Der Server erfährt dabei deine IP-Adresse und unter welchem Namen er gefragt wurde, sonst nichts über dich.</p></div>
           </div>
           <details class="hosts">
@@ -440,12 +440,14 @@ a:hover{text-decoration-color:var(--accent)}
               <dd><code>api.modrinth.com</code> <code>cdn.modrinth.com</code></dd>
               <dt>Fabric, Quilt, NeoForge und Forge</dt>
               <dd><code>meta.fabricmc.net</code> <code>maven.fabricmc.net</code> <code>meta.quiltmc.org</code> <code>maven.quiltmc.org</code> <code>maven.neoforged.net</code> <code>maven.minecraftforge.net</code> <code>files.minecraftforge.net</code></dd>
+              <dt>Veldras eigene Updates</dt>
+              <dd><code data-bauwert="VELDRA_UPDATE_URL">api.github.com</code></dd>
               <dt>Dateien aus Modpacks</dt>
               <dd><code>github.com</code> <code>raw.githubusercontent.com</code> <code>gitlab.com</code></dd>
             </dl>
             <p>Einer dieser Dienste kann Veldra beim Laden an eine weitere Adresse schicken, so wie GitHub es bei Downloads tut. Dem folgt Veldra höchstens fünfmal und nur verschlüsselt (HTTPS). Bei der Anmeldung folgt es nie.</p>
           </details>
-          <p class="after sub">Später kommt dazu: die Frage, ob es eine neue Version von Veldra gibt. Wo Updates liegen werden, ist noch nicht entschieden; es wird hier stehen.</p>
+          <p class="after sub">Veldra fragt kurz nach dem Start und danach höchstens alle sechs Stunden bei GitHub, ob es eine neue Version gibt. Mit geht nur deine IP-Adresse, welche Version von Veldra fragt, und ein Schlüssel, der in jedem Veldra derselbe ist. Geladen und eingespielt wird erst, wenn du klickst.</p>
           <p class="sub">Das Spiel selbst und Mods, die du installierst, bauen eigene Verbindungen auf, etwa zu Mojang und zu den Servern, auf denen du spielst. Auch die kleinen Programme aus dem Installer von NeoForge, die Veldra beim Einrichten von NeoForge ausführt, können etwas nachladen. Darauf hat Veldra keinen Einfluss. Auch Microsoft Edge WebView2, der Teil von Windows, der Veldras Fenster zeichnet, kann von sich aus bei Microsoft nachfragen, etwa nach Updates. Veldra selbst lädt darin nur seine eigene Seite.</p>
         </div>
         <div class="block">
@@ -608,7 +610,7 @@ a:hover{text-decoration-color:var(--accent)}
           <h3>What is stored on your PC</h3>
           <dl class="where">
             <div><dt class="mono">%APPDATA%\Veldra</dt><dd>Almost everything: one folder per instance with mods, worlds and screenshots, plus the shared game files with Java, a cache, Veldra's last ten logs and a history. About each account you are signed in with, it holds the player name, UUID, skin, Xbox ID, whether you own the game and when you signed in, but no token. Skins you collect in Veldra stay on your PC until you delete them. If the path to this folder contains characters that Java cannot read, Veldra uses <span class="mono">%ProgramData%\Veldra-…</span> instead.</dd></div>
-            <div><dt class="mono">%LOCALAPPDATA%\io.github.danieldonx.veldra</dt><dd>The storage of the window, including the settings of the interface.</dd></div>
+            <div><dt class="mono">%LOCALAPPDATA%\io.github.danieldonx.veldra</dt><dd>The storage of the window, including the settings of the interface. Also a small note on your PC: when Veldra last looked for a new version and what it found.</dd></div>
             <div><dt>Windows Credential Manager</dt><dd>The two tokens of each account, in entries that start with <span class="mono">Veldra/account/</span>.</dd></div>
           </dl>
           <p><b>When you sign out of an account,</b> Veldra deletes its tokens and what it holds about it; other accounts stay signed in. Instances, game files and logs stay; the logs of the game may contain your player name. The permission you gave Veldra at Microsoft can be withdrawn in your Microsoft account.</p>
@@ -622,7 +624,7 @@ a:hover{text-decoration-color:var(--accent)}
             <div class="card"><h3>Mojang</h3><p>For the ownership check and your profile before every start of the game, for the picture of your skin, and for the game files and the matching Java runtime. When it opens, Veldra gets the lists of game versions and Java runtimes. When you change your skin or cape in Veldra, it sends your choice to Mojang, and only when you click. Veldra has no capes of its own.</p></div>
             <div class="card"><h3>Modrinth</h3><p>To search for mods, download them and find updates. This sends your search terms, your filters and sort order, how far down the list you are, the game version and mod loader of the instance you search for or Veldra checks for updates, the IDs of the projects whose names, pictures or versions Veldra asks for, and the checksums of the files in your folders for mods, resource packs and shaders; Modrinth uses them to tell which files they are. Veldra looks for updates on its own: shortly after it opens, then every six hours at most for each instance, and once right away when you have put a mod into the folder yourself. Veldra identifies itself there by name, version and a contact detail of the project, as Modrinth requires. It does not mention your account.</p><p>Veldra also loads the pictures of the projects from there (<span class="mono">cdn.modrinth.com</span>), in the search and next to what you have installed. They stay in the cache on your PC; once there are more than 64 MB, Veldra deletes the oldest.</p></div>
             <div class="card"><h3>The mod loaders</h3><p>Fabric, Quilt and NeoForge: for the files of the loader you choose, from the servers of that project. If a loader names a file on Forge's servers, Veldra may get it there.</p></div>
-            <div class="card"><h3>GitHub and GitLab</h3><p>Only for modpacks: some name single files that are not hosted by Modrinth but there. Veldra then downloads them from there.</p></div>
+            <div class="card"><h3>GitHub and GitLab</h3><p>Veldra's own updates are here. Otherwise only for modpacks: some name single files that are not hosted by Modrinth but there. Veldra then downloads them from there.</p></div>
             <div class="card"><h3>The servers in your server lists</h3><p>To show whether a game server is up and how many people play on it. Veldra only asks the servers in the server lists of your instances, whether you added them or a modpack brought them: when it shows servers (on the home page and in the search), and each one at most once a minute. The server learns your IP address and the name it was asked by, and nothing else about you.</p></div>
           </div>
           <details class="hosts">
@@ -637,12 +639,14 @@ a:hover{text-decoration-color:var(--accent)}
               <dd><code>api.modrinth.com</code> <code>cdn.modrinth.com</code></dd>
               <dt>Fabric, Quilt, NeoForge and Forge</dt>
               <dd><code>meta.fabricmc.net</code> <code>maven.fabricmc.net</code> <code>meta.quiltmc.org</code> <code>maven.quiltmc.org</code> <code>maven.neoforged.net</code> <code>maven.minecraftforge.net</code> <code>files.minecraftforge.net</code></dd>
+              <dt>Veldra's own updates</dt>
+              <dd><code data-bauwert="VELDRA_UPDATE_URL">api.github.com</code></dd>
               <dt>Files from modpacks</dt>
               <dd><code>github.com</code> <code>raw.githubusercontent.com</code> <code>gitlab.com</code></dd>
             </dl>
             <p>One of these services may send Veldra on to another address when it downloads something, as GitHub does with downloads. Veldra follows five times at most and only over encrypted connections (HTTPS). During sign-in it never follows.</p>
           </details>
-          <p class="after sub">A later addition: a check whether a new version of Veldra exists. Where updates will be hosted has not been decided yet; it will be stated here.</p>
+          <p class="after sub">Veldra asks GitHub shortly after it starts and then every six hours at most whether there is a new version. This sends only your IP address, which version of Veldra is asking, and a key that is the same in every copy of Veldra. Nothing is downloaded or installed until you click.</p>
           <p class="sub">The game itself and the mods you install make connections of their own, for example to Mojang and to the servers you play on. The small programs from the NeoForge installer, which Veldra runs when it sets up NeoForge, may also download something. Veldra has no control over those connections. Microsoft Edge WebView2, the part of Windows that draws Veldra's window, may also contact Microsoft on its own, for example about updates. Veldra itself loads only its own page in it.</p>
         </div>
         <div class="block">
@@ -678,12 +682,12 @@ a:hover{text-decoration-color:var(--accent)}
   <div class="l-de" lang="de">
     <p>Alle Rechte am Namen, an der Marke und an den Inhalten von Minecraft liegen bei Mojang und Microsoft. Microsoft, Xbox, Windows, Edge, Modrinth, Fabric, NeoForge, Forge, Quilt, GitHub und GitLab sind Namen und Marken ihrer jeweiligen Inhaber und werden hier nur beschreibend genannt. Veldra ist mit keinem von ihnen verbunden.</p>
     <p>Schriften: Sora, Inter und Geist Mono unter der SIL Open Font License 1.1 (<a href="fonts/LICENSE-sora.txt">Sora</a>, <a href="fonts/LICENSE-inter.txt">Inter</a>, <a href="fonts/LICENSE-geist-mono.txt">Geist Mono</a>). Die Symbole der Oberfläche auf den Bildern stammen von Lucide (ISC-Lizenz). Alles andere an Bildern und Grafiken auf dieser Seite sind eigene Arbeiten.</p>
-    <p>Stand dieser Seite: 29. Dezember 2026.</p>
+    <p>Stand dieser Seite: 2. Januar 2027.</p>
   </div>
   <div class="l-en" lang="en">
     <p>All rights in the Minecraft name, brand and assets belong to Mojang and Microsoft. Microsoft, Xbox, Windows, Edge, Modrinth, Fabric, NeoForge, Forge, Quilt, GitHub and GitLab are names and trademarks of their respective owners and are mentioned here only to describe what Veldra does. Veldra is not affiliated with any of them.</p>
     <p>Fonts: Sora, Inter and Geist Mono under the SIL Open Font License 1.1 (<a href="fonts/LICENSE-sora.txt">Sora</a>, <a href="fonts/LICENSE-inter.txt">Inter</a>, <a href="fonts/LICENSE-geist-mono.txt">Geist Mono</a>). The interface icons in the pictures are from Lucide (ISC License). All other pictures and artwork on this page are original work.</p>
-    <p>This page was last updated on December 29, 2026.</p>
+    <p>This page was last updated on January 2, 2027.</p>
   </div>
 </footer>
 </body>
